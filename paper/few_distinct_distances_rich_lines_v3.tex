@@ -47,12 +47,13 @@ number of lines covering $P$ are both of order $\sqrt n$. In these normalized co
 the field of a positive proportion of the set, and the product of its denominator and height is at most
 $(\log n)^{\log 2-1/2+o(1)}$; this exponent is sharp. Conversely, every bounded
 arithmetic box determines $O(n/\sqrt{\log n})$ distances; for example, a bounded window of $\mathbb Z[\zeta_5]$ is near-optimal
-although every translate of a planar lattice contains only $O(\sqrt n)$ of its points. Selected results of this paper are formalized in Lean.\footnotemark[2]
+although every translate of a planar lattice contains only $O(\sqrt n)$ of its points. To the extent permitted by Mathlib, the main results are verified in Lean.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (all times UTC).\\
 2026-12-18, 13:05 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25383257}{doi:10.5281/zenodo.25383257} (latest version at \href{https://doi.org/10.5281/zenodo.25383256}{doi:10.5281/zenodo.25383256}); GitHub (tag v1): \url{https://github.com/david44hello/paper_few-distinct-distances-rich-lines}\\
-2026-12-18, 14:20 UTC --- v2 (this version; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25385698}{doi:10.5281/zenodo.25385698} (GitHub tag v2 adds the Lean 4 formalization; scope and Lean source in footnote~2).}
-\footnotetext[2]{\raggedright Selected results of this paper are formalized in Lean 4 with zero custom axioms, checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32} (\url{https://github.com/david44hello/paper_few-distinct-distances-rich-lines/tree/v2/lean}). (Details: Theorem 4.10 is proved from Propositions 3.9 and 4.5; Corollary 5.7 and Theorem 5.8 follow from the projection bounds of Theorem 5.6, and Remark 6.2 from those tail bounds and denominator/height hypotheses; Lemmas 4.8, 4.9, 5.3, 5.4, the field step of Theorem 5.2, the box size of Theorem 7.1, the structural bounds of Example 7.5, and Remark 7.6 are proved directly.)}
+2026-12-18, 14:20 UTC --- v2 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25385698}{doi:10.5281/zenodo.25385698} (GitHub tag v2 adds the Lean 4 formalization; scope and Lean source in footnote~2).\\
+2026-12-18, 15:28 UTC --- v3 (this version; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25388274}{doi:10.5281/zenodo.25388274} (GitHub tag v3: clearer Lean scope sentence in the Abstract and footnote~2; Lean source unchanged).}
+\footnotetext[2]{\raggedright To the extent permitted by Mathlib, the main results are verified in Lean 4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_few-distinct-distances-rich-lines/tree/v3/lean}). Details: Theorem 4.10 is proved from Propositions 3.9 and 4.5; Corollary 5.7 and Theorem 5.8 follow from the projection bounds of Theorem 5.6, and Remark 6.2 from those tail bounds and denominator/height hypotheses; Lemmas 4.8, 4.9, 5.3, 5.4, the field step of Theorem 5.2, the box size of Theorem 7.1, the structural bounds of Example 7.5, and Remark 7.6 are proved directly.}
 \setcounter{footnote}{2}
 
 \section{Introduction}
