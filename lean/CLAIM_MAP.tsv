@@ -1,0 +1,49 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Lemma 3.1 (Comparison estimates)	158		not formalized	Part I: Price's comparison argument run at a fixed distance constant.
+Lemma 3.2 (Field generation)	195		not formalized	Part I: Price's argument at a fixed constant. Its first step (an affine line over a proper conjugation-stable subfield holds at most 2D(P) points) has the same core as thm_5_2_field.
+Lemma 3.3 (Affine estimates with fixed coefficient)	258		not formalized	Part I: Price's argument at a fixed constant.
+Proposition 3.4 (Fixed-coefficient Assertion A)	332		not formalized	Part I: Price's argument at a fixed constant.
+Lemma 3.5 (Spatial spread)	385		not formalized	Part I: Price's argument at a fixed constant.
+Lemma 3.6 (Unrestricted residue estimates)	457		not formalized	Part I: Price's argument at a fixed constant.
+Lemma 3.7 (Height compression)	528		not formalized	Part I: Price's argument at a fixed constant.
+Proposition 3.8 (Rotation model with fixed coefficient)	605		not formalized	Part I: Price's argument at a fixed constant.
+Proposition 3.9 (Fixed-coefficient Assertion B)	684		not formalized	Part I: Price's argument at a fixed constant.
+Lemmas 4.1-4.4 (Price's Propositions 27.1-30.1 at a fixed constant)	850-934		not formalized	Part II: Price's argument at a fixed constant.
+Proposition 4.5 (Assertion C_C) and Remark 4.6 (Assertion D_C)	935-986		not formalized	Part II: Price's argument at a fixed constant.
+Proposition 4.7 (Bounded box), as printed	987-996		not formalized	Rests on Propositions 3.9 and 4.5; proved from them (next row).
+Proof of Proposition 4.7: it follows from Propositions 3.9 and 4.5	997-1028	PlanarDistinctDistances.prop_4_7_of_props	PROVED	An implication: if Proposition 3.9 holds for C and every 0 < delta < 0.01 (with c_B = 1/5) and Proposition 4.5 holds for 10C, then the bounded-box conclusion of Proposition 4.7 holds for C. Propositions 3.9 and 4.5 are not formalized.
+Lemma 4.8 (1): the conjugation-stable fields K with log|disc K| <= T are finitely many	1031-1035	PlanarDistinctDistances.lem_4_8_finite	PROVED	From Hermite's theorem in Mathlib; conjugation stability is not needed for finiteness.
+Lemma 4.8 (2): normalization of a bounded box	1036-1039	PlanarDistinctDistances.lem_4_8_norm	PROVED	Price's Definition 1.2 of a box is stated in Lean (PriceBoxIn); M depends only on T.
+Lemma 4.9 (1): the lines parallel to theta that meet V number at most (1 + 4 sqrt(d) s |theta|_K)^(d/2)	1077-1083	PlanarDistinctDistances.lem_4_9_count	PROVED	|theta|_K may be any upper bound for the conjugates of theta, so the printed maximum is a special case.
+Lemma 4.9 (2), general theta: each such line holds at most N_theta points of V	1084-1087	PlanarDistinctDistances.lem_4_9_line	PROVED	
+Lemma 4.9 (2), theta = 1: each such line holds at most (1 + 4 sqrt(d) s)^(d/2) points of V	1084-1087	PlanarDistinctDistances.lem_4_9_line_one	PROVED	
+Theorem 4.10 (Theorem A), as printed	1111-1122		not formalized	Rests on Proposition 4.7 (Parts I-II); all three parts are proved from Proposition 4.7 (next row).
+Proof of Theorem 4.10: all three parts follow from Proposition 4.7	1111-1156	PlanarDistinctDistances.thm_4_10_of_prop_4_7	PROVED	An implication: if the bounded-box conclusion needed from Proposition 4.7 holds for C >= 1, then Theorem 4.10 holds for C.
+Theorem 4.10, all three parts, from Propositions 3.9 and 4.5	987-1028, 1111-1156	PlanarDistinctDistances.thm_4_10_of_props	PROVED	The composition of prop_4_7_of_props and thm_4_10_of_prop_4_7: Theorem A rests only on Propositions 3.9 and 4.5 (the fixed-constant forms of Price's Assertions B and C), which are not formalized.
+Proof of Theorem 4.10, the field is nonreal: points on one line determine at least |P| - 1 distances	1139-1141	PlanarDistinctDistances.thm_4_10_collinear	PROVED	
+Proof of Theorem 4.10, Parts 2 and 3: parts (2),(3) follow from part (1)	1142-1156	PlanarDistinctDistances.thm_4_10_parts23	PROVED	An implication: if part (1) holds for the constant C with constants c1, M and a finite field list, then parts (2),(3) hold with some c > 0 for every P with D(P) <= C n / sqrt(log 2n). Part (1) is derived separately from Propositions 3.9 and 4.5 (thm_4_10_of_props).
+Proof of Theorem 4.10, Parts 2 and 3, for one field: rich lines from the arithmetic core	1142-1156	PlanarDistinctDistances.thm_4_10_rich_lines	PROVED	No distance hypothesis: a set with c1 n points in a bounded box of O_K after a direct similarity has the rich lines of parts (2),(3).
+Theorem 5.2 (Every point), first assertion: every z in P lies in K	1223-1227	PlanarDistinctDistances.thm_5_2_field_of_thmA1	PROVED	An implication from Theorem 4.10 (1), for n >= n1: there is a normalization of part (1) that puts every point of P in K. The bound Q(z)H(z) <= J sqrt(L) is not formalized.
+Proof of Theorem 5.2, Steps 1-2: if more than 2D(P) points of P lie in a conjugation-stable K, all of P lies in K	1263-1277	PlanarDistinctDistances.thm_5_2_field	PROVED	Finite form, for any conjugation-stable subfield K of C.
+Theorem 5.2, the bound Q(z)H(z) <= J sqrt(L)	1223-1227		not formalized	
+Lemma 5.3 (Counting in a box)	1233-1245	PlanarDistinctDistances.lem_5_3	PROVED	For every number field F; the set is also shown finite.
+Lemma 5.4 (Balancing by units)	1247-1258	PlanarDistinctDistances.lem_5_4	PROVED	For every number field F.
+Theorem 5.5 (sharp exponent log 2 - 1/2)	1357		not formalized	
+Theorem 5.6 (Coordinate projections)	1517-1525		not formalized	
+Corollary 5.7 (Covering by lines), from the projection bounds of Theorem 5.6	1753-1759	PlanarDistinctDistances.cor_5_7	PROVED	An implication: if each coordinate takes at most A values on P, then P is covered by at most A lines in each of the two directions. Theorem 5.6 is not formalized.
+Theorem 5.8 (Curves), from the projection bounds of Theorem 5.6	1761-1772	PlanarDistinctDistances.thm_5_8	PROVED	An implication: if each coordinate takes at most A values on P, a nonzero real polynomial of degree <= k vanishes at most at 2kA points of P; lines are the case k = 1. Theorem 5.6 is not formalized.
+Theorem 6.1 (Almost all points), as printed	1776-1831		not formalized	Its printed proof uses Proposition 4.5; Remark 6.2's route from Theorem 5.6 is the next row.
+Remark 6.2: Theorem 5.6 gives Theorem 6.1	1833-1843	PlanarDistinctDistances.rem_6_2	PROVED	An implication, with the weight W(z) in place of Q(z)H(z): if each point is determined by its coordinates, each point has a positive integer q <= W(z) clearing it into O_K with conjugates at most q B W(z) n^(1/d), and the tail bound in Theorem 5.6 holds, then for each epsilon > 0 one homothety m puts at least (1 - epsilon)n points into a box of O_K of radius M n^(1/d). Theorem 5.6 and the height bound of Theorem 5.2 are not formalized.
+Theorem 7.1 (Converse): B_K(N,M) is finite with O(N) points	1846-1853, 1879-1880	PlanarDistinctDistances.thm_7_1_card_upper	PROVED	For every number field K in C.
+Theorem 7.1 (Converse): B_K(N,M) has >> N points	1846-1853, 1881-1882	PlanarDistinctDistances.thm_7_1_card_lower	PROVED	For every number field K in C.
+Theorem 7.1 (Converse): D(S) << N / sqrt(log N) for subsets S of B_K(N,M)	1846-1853		not formalized	Rests on Lemmas 7.2-7.3 and Proposition 7.4 (Mertens's theorem for number fields, Landau's prime ideal theorem, Dirichlet's unit theorem).
+Lemma 7.2, Lemma 7.3, Proposition 7.4	1888-1943		not formalized	
+Example 7.5: Q(zeta5) is conjugation-stable, nonreal, of degree 4	1945-1946	PlanarDistinctDistances.ex_7_5_field	PROVED	The identification of the real subfield as Q(sqrt 5) is not stated in Lean.
+Example 7.5: B has O(N / sqrt(log N)) distinct distances	1947-1948		not formalized	Uses the distance bound of Theorem 7.1.
+Example 7.5: multiplication by zeta5 maps B to itself	1948	PlanarDistinctDistances.ex_7_5_rotation	PROVED	
+Example 7.5 (a): an affine Q-subspace of dimension k meets B in O(N^(k/4)) points, uniformly	1952-1953	PlanarDistinctDistances.ex_7_5_a	PROVED	
+Example 7.5 (b): a translate of a subgroup of rank at most two meets B in O(sqrt N) points	1954-1956	PlanarDistinctDistances.ex_7_5_b	PROVED	Rank is the Z-rank (Module.rank), so subgroups that are not finitely generated are included.
+Example 7.5 (c): every line meets B in O(sqrt N) points	1957-1958	PlanarDistinctDistances.ex_7_5_c	PROVED	
+Example 7.5: B is not a union of fewer than c sqrt N translates of planar lattices	1960-1961	PlanarDistinctDistances.ex_7_5_pieces	PROVED	Proved as a cover bound for translates of subgroups of rank at most two, hence also for unions of pieces of them.
+Remark 7.6: every line contains O(sqrt N) points of B_K(N,M)	1964-1969	PlanarDistinctDistances.rem_7_6	PROVED	For a nonreal conjugation-stable number field K and M >= 1.
+Example 7.7 (Exceptional points are necessary)	1971		not formalized	
