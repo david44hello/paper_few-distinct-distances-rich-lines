@@ -1,0 +1,2148 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Planar Sets with Few Distinct Distances Have Number-Field Structure, Rich Lines and Sharp Line Covers}, pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Oc}{\mathcal O}
+
+\title[Planar sets with few distinct distances]{Planar Sets with Few Distinct Distances Have Number-Field Structure, Rich Lines and Sharp Line Covers}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52C10; Secondary 11R04, 11H06, 11N36}
+\keywords{distinct distances, Erd\H{o}s problems, inverse problems, rich lines, line covers, number fields, algebraic integers, near-optimal sets}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Erd\H{o}s showed in 1946 that $n$ points of the square grid determine $O(n/\sqrt{\log n})$ distinct distances, and conjectured
+that no set of $n$ points in the plane does better by more than a constant factor; this was recently proved by Price. Erd\H{o}s asked in 1986 whether the optimal sets have lattice
+structure, contain of order $\sqrt n$ points on a line, and can be covered by few lines, and Sheffer posed the first two questions for
+all near-optimal sets. We answer the second and third questions, and the first up to a small exceptional set that cannot be removed, with number-field structure in place of lattice structure.
+Fix $C\ge1$ and let $P$ be a set of $n$ points determining at most $Cn/\sqrt{\log n}$ distances, with $n$ large.
+For every fixed $\varepsilon>0$ and $n$ large in terms of $C$ and $\varepsilon$, after a similarity all but $\varepsilon n$ points of $P$ lie in a box of algebraic integers of a single nonreal number field $K$
+from a finite list depending on $C$, with all conjugates $O_{C,\varepsilon}(n^{1/[K:\mathbb Q]})$, and some line contains at least $c(C)\sqrt n$ points of $P$. Moreover $P$ is covered by
+$O_C(\sqrt n)$ parallel lines in each of two directions, and every real algebraic curve of degree $k$ contains $O_C(k\sqrt n)$ points
+of $P$, which answers a question of Sheffer without the $\varepsilon$ loss. Thus the largest number of collinear points and the least
+number of lines covering $P$ are both of order $\sqrt n$. In these normalized coordinates every point of $P$ lies in
+the field of a positive proportion of the set, and the product of its denominator and height is at most
+$(\log n)^{\log 2-1/2+o(1)}$; this exponent is sharp. Conversely, every bounded
+arithmetic box determines $O(n/\sqrt{\log n})$ distances; for example, a bounded window of $\mathbb Z[\zeta_5]$ is near-optimal
+although every translate of a planar lattice contains only $O(\sqrt n)$ of its points.
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC).\\
+2026-12-18, 13:05 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25383257}{doi:10.5281/zenodo.25383257} (latest version at \href{https://doi.org/10.5281/zenodo.25383256}{doi:10.5281/zenodo.25383256}); GitHub (tag v1): \url{https://github.com/david44hello/paper_few-distinct-distances-rich-lines}}
+\setcounter{footnote}{1}
+
+\section{Introduction}
+Our contributions:
+\begin{itemize}
+\item \textbf{Rich lines.} A planar set with $O(n/\sqrt{\log n})$ distinct distances has a line with $\Omega(\sqrt n)$ of its points
+  (Erd\H{o}s 1986; previously even $\Omega(n^{\varepsilon})$ was open, Sheffer's Problem~3). Theorem~\ref{thm:A}.
+\item \textbf{Arithmetic structure.} Such a set is, up to $\varepsilon n$ points and a similarity, a large subset of a bounded box
+  of algebraic integers in a nonreal number field from a finite list (Erd\H{o}s's lattice-structure question of 1986;
+  Sheffer's Problem~2). Theorems~\ref{thm:A} and~\ref{thm:C}.
+\item \textbf{Every point.} All points lie in that field, and the product of denominator and height is at most
+  $(\log n)^{\log 2-1/2+o(1)}$, with a sharp exponent. Theorems~\ref{thm:B-points} and~\ref{thm:sharp-product}, Example~\ref{ex:outlier}.
+\item \textbf{Line covers and curves.} $P$ is covered by $O_C(\sqrt n)$ parallel lines in each of two directions (Erd\H{o}s's
+  line-cover question of 1986), and a curve of degree $k$ holds $O_C(k\sqrt n)$ points (Sheffer's Problem~4 without the $\varepsilon$).
+  So both the largest collinear subset and the smallest line cover have size $\Theta_C(\sqrt n)$. Theorems~\ref{thm:projections},
+  \ref{thm:B-curves} and Corollary~\ref{cor:B-cover}.
+\item \textbf{Converse and a new extremal family.} Bounded arithmetic boxes have $O(n/\sqrt{\log n})$ distances, so the
+  characterization is sharp up to the exceptional set; near-optimal sets need not be close to any lattice (Example~\ref{ex:zeta5}),
+  and the exceptional points can be far away with large denominators (Example~\ref{ex:outlier}). Theorem~\ref{thm:converse}.
+\end{itemize}
+
+\subsection*{Background}
+For a finite set $P\subset\mathbb R^2$ let $D(P)$ be the number of distinct positive distances it determines. Erd\H{o}s~\cite{erdos46}
+introduced the problem and observed that a $\sqrt n\times\sqrt n$ section of $\mathbb Z^2$ has $D=O(n/\sqrt{\log n})$, by the
+Landau--Ramanujan theorem; he later called the statement that this order is minimal ``an old and probably very difficult conjecture
+of mine''~\cite[p.~147]{erdos86}. Guth and Katz~\cite{gk} proved $D(P)\gg n/\log n$, and Price~\cite{price} recently proved
+$D(P)\gg n/\sqrt{\log n}$, settling Erd\H{o}s Problem~\#89. Following Sheffer's survey~\cite{sheffer}, call $P$ \emph{near-optimal} if
+$D(P)=O(n/\sqrt{\log n})$. Erd\H{o}s~\cite{erdos86} asked whether the optimal sets ``have lattice structure'', whether they contain of
+order $\sqrt n$ points on a line, and, as ``a stronger result'', whether $c\sqrt n$ (or $n^{1-\varepsilon}$) lines contain all
+the points~\cite[p.~148]{erdos86}. Sheffer posed the first two questions
+for near-optimal sets \cite[Problems~2 and~3]{sheffer}, the second also in the weak form $\Omega(n^{\varepsilon})$; Sheffer writes that ``even this weaker variant remains
+open''. The best known lower bound was a line with $\Omega(\sqrt{\log n})$ points, due to Szemer\'edi, as stated in~\cite[p.~2]{szz}
+and~\cite[p.~1]{rrs}; \cite[\S2]{sheffer} states it as $\Omega(\log n)$. In the other direction, Sheffer, Zahl and de Zeeuw~\cite{szz} proved
+that a line contains $O(n^{7/8})$ points of a near-optimal set, later improved to $O(n^{43/52}(\log n)^{-21/52})$ by Raz, Roche-Newton
+and Sharir~\cite[Theorem~1 and the remark after it]{rrs}; see~\cite[\S2]{sheffer} for this history. Sheffer, Zahl and de Zeeuw conjectured that no line contains
+$\Omega(n^{1/2+\varepsilon})$ points of a near-optimal set~\cite[Conjecture~1.2]{szz}, and Sheffer asked whether every constant-degree curve
+contains $O(n^{1/2+\varepsilon})$ points \cite[Problem~4]{sheffer}. Sheffer also suggested that ``perhaps the near-optimal sets are exactly the ones that could be obtained from the sets
+$L_r$''~\cite[\S2]{sheffer}, where $L_r=\{(i,j\sqrt r):i,j\in\mathbb Z,\ 1\le i,j\le\sqrt n\}$.
+
+Theorems~\ref{thm:A}, \ref{thm:B-points}, \ref{thm:projections}, \ref{thm:B-curves}, \ref{thm:C} and~\ref{thm:converse} and
+Corollary~\ref{cor:B-cover} answer Problems~3 and~4 and give a structural answer to Problem~2 up to $\varepsilon n$ exceptional
+points, which cannot be removed (Example~\ref{ex:outlier}): up to $\varepsilon n$
+points a near-optimal set is a large subset of a bounded box of algebraic integers in a nonreal number field, it has a line with
+$\Omega(\sqrt n)$ points, it is covered by $O_C(\sqrt n)$ lines, and every curve of degree $k$ holds $O_C(k\sqrt n)$ of its points. In particular Conjecture~1.2 of~\cite{szz} holds in the strong form $O_C(\sqrt n)$. The exponent $1/2$ is sharp for the
+square grid. Sheffer's suggestion is too narrow: Example~\ref{ex:zeta5} is a near-optimal window of $\mathbb Z[\zeta_5]$ that meets
+every translate of a planar lattice in $O(\sqrt n)$ points.
+
+\subsection*{Method}
+Price proves his theorem by contradiction. Assuming $D(P)\sqrt L/n\to0$, he places a positive proportion of $P$ in a ``box'' (a
+bounded region of a lattice of a number field, Definition~1.2 of~\cite{price}), improves the box repeatedly at a summable cost in
+points, and reaches a contradiction with a sieve lower bound for $D$. We run the same machine at a \emph{fixed} constant: under
+$D(P)\le Cn/\sqrt L$ every step survives with constants depending on $C$, and the improvement can be iterated down to a box of
+parameter bounded in terms of $C$ (Part~I is Section~\ref{sec:fixedAB}, Part~II is Section~\ref{sec:fixedCD}). A bounded box is, after normalization, a box of algebraic integers of embedding size
+$O(n^{1/d})$, and pigeonhole over the lines of two rational directions gives the rich lines. For the remaining points we use a new
+bisector argument: a point $z$ sees $\gg n\sqrt L$ equidistant pairs of the structured core, each pair forces $z$ onto a
+perpendicular bisector defined over $K$, and counting admissible bisector directions at the finite and infinite places of the real
+subfield bounds the product of the denominator and the height of $z$ by $O(\sqrt L)$ (Part~III, Sections~\ref{sec:every-point}--\ref{sec:converse}). For the sharp covers we take many
+points of large denominator or height with distinct coordinates, and at each split prime we sieve the core by the less populated of the
+two conjugate residue classes. A second-moment argument then finds one such point from which the surviving core points have distances
+of bounded multiplicity, and the number of survivors exceeds the distance bound.
+
+\section{Notation, Price's boxes, and the fixed-constant hypothesis}\label{sec:notation}
+Throughout, $C\ge1$ is fixed, $P\subset\mathbb C$ with $|P|=n$, $L=\log(2n)$, $W=\log L$, and
+\begin{equation}\label{eq:ab-distance}
+  \mathbf H(C):\qquad D(P)\le Cn/\sqrt L .
+\end{equation}
+A \emph{box of parameter $T$ and degree $d$} is as in Price~\cite[Definition~1.2]{price}.
+
+\section{From a fixed distance bound to the first arithmetic box}
+\label{sec:fixedAB}
+
+Recall \(\mathbf H(C)\) and the conventions of \S\ref{sec:notation}.
+A bound stated with \(\log n\) implies \eqref{eq:ab-distance}
+after increasing \(C\) by at most a factor \(\sqrt{2}\).
+The comparison and arithmetic arguments in this section are those of
+Price~\cite{price}. We give the quantitative extensions we need.
+In particular, the small-\(o\) hypothesis in his Assertion B would exclude
+the very examples of interest here. We do not apply that assertion.
+
+We use the section and equation numbering of \cite{price}
+when discussing Price's arguments.
+Within a cited argument we use its local symbols. The fixed coefficient in
+\eqref{eq:ab-distance} will be denoted by \(C_*\) when \(C\) has another
+local meaning. Implied constants can depend on \(C_*\), and lower thresholds
+can increase with it. The powers of the scale parameters in the conclusions
+will be unchanged. When taking subsets we keep the reference size \(n\)
+until explicitly relabeling. If we relabel a set of size \(n'\ge\alpha n\),
+then
+\[
+   D(P')\,\frac{\sqrt{\log(2n')}}{n'}\le C_*/\alpha .
+\]
+In particular a fixed number of relabelings with total loss \(o(n)\)
+requires at most \(2C_*\) for large \(n\).
+
+\subsection{Length counts, probability and the coordinate field}
+
+A segment is an ordered pair of distinct points, and a comparison is an
+ordered pair of segments of the same length. Its direct motion \(g\) takes
+the source endpoints in order to the target endpoints. Its multiplier
+is the quotient of target by source displacement. The multiplicity \(k_g\)
+counts all point matches. The incidence bounds in \cite[\S\S2.1, 2.3--2.4,
+2.6]{price}, in particular (2.1), (2.2) and (2.6), are independent of
+\eqref{eq:ab-distance}.
+
+\begin{lemma}[Comparison estimates]\label{lem:ab-comparison}
+For any set \(\mathcal S\) of \(b n^2\) segments, \eqref{eq:ab-distance}
+implies the lower bound
+\[
+  \#\{\text{comparisons in }\mathcal S\times\mathcal S\}
+       \ge b^2 n^3\sqrt L/C_* .
+\]
+If \(N\) comparisons are forbidden, then in each nonempty length
+class one can choose a reference such that at most
+\(\sqrt{D(P)N}\) segments in total have a forbidden comparison
+to their reference. Under the law \(\Pi_0\) of \cite[\S2.2]{price}
+an event of \(N\) comparisons has probability at most
+\(2\sqrt{C_* N/(n^3\sqrt L)}\).
+\end{lemma}
+
+\begin{proof}
+For class sizes \(m_\ell\), the count is \(\sum m_\ell^2\), giving the
+first estimate by Cauchy--Schwarz. If \(N_\ell\) comparisons in a class
+are forbidden, choose the target of least forbidden indegree.
+Its indegree is at most \(N_\ell/m_\ell\le\sqrt{N_\ell}\).
+Sum and apply Cauchy--Schwarz. For the last assertion, \(\Pi_0\) chooses
+a uniform segment and then a uniform segment of its length. With
+\(m=n(n-1)\) and now using all segments,
+\(\sum\Pi_0^2=D(P)/m^2\) by \S2.2. Cauchy--Schwarz and
+\(m\ge n^2/2\) give the claim. Each segment marginal is uniform, and
+the probability of both segments lying in a fraction \(\rho\) of all
+segments is at least \(\rho^2\) by conditioning on the length.
+Moreover conditioning \(\Pi_0\) on an event of probability at least
+\(1/2\) contained in the middle range of \cite[(2.4)]{price} gives
+\[
+   \sum\Pi^2 \le \frac{16 C_*}{n^3\sqrt L}
+              \le \frac{e^{2W}}{n^3 L}
+\]
+for large \(n\). This verifies (2.4) with its entropy parameter \(2W\),
+so the estimates (2.5) still apply.
+\end{proof}
+
+\begin{lemma}[Field generation]\label{lem:ab-field}
+Suppose \(0,1\in P\) and \eqref{eq:ab-distance} holds.
+For sufficiently large \(n\), \(F=\mathbb Q(P)\) is nonreal,
+stable under conjugation and generated by the multipliers with
+\(k_g\ge\exp(L^{0.2})\). For distinct embeddings of \(F\) into
+\(\mathbb C\), after removing \(O_{C_*}(n^2L^{-0.1})\) segments,
+at most \(n^3L^{0.1}\) comparisons between remaining segments have
+multipliers on which those embeddings agree.
+\end{lemma}
+
+\begin{proof}
+We give the argument of \cite[Lemma 2.1 and the paragraph following it]{price}.
+For a proper conjugation-stable subfield \(E\subset F\),
+an affine \(E\)-line \(a+bE\), \(b\ne0\), contains at most \(2D(P)\) points.
+Indeed, otherwise send this line to \(E\) by similarity. For any point
+outside \(E\), three points in \(E\) are at equal distance from it.
+They cannot be collinear. Subtracting the three squared-distance equations
+in pairs gives an invertible linear system for the point and its conjugate
+over \(E\). Thus all points lie on the original affine \(E\)-line, which
+contains \(0,1\) and therefore equals \(E\), a contradiction.
+The incidence estimate in \cite[\S2.5]{price} gives
+\(O(n^2/j^3+n/j)\) affine \(E\)-lines containing at least \(j\ge2\)
+points. Dyadic summation to the cap \(2D(P)\) gives
+\(O(n^2/J+nD(P))=O_{C_*}(n^2 L^{-0.1})\) segments on lines
+with more than \(J=L^{0.1}\) points. For each remaining source there
+are at most \(nJ\) remaining targets of the same \(E\)-direction.
+
+Take \(E\) generated by the indicated rich multipliers. They belong to
+\(F\) and conjugation inverts them. If \(E\) is proper the preceding
+count bounds the comparisons with these multipliers by \(n^3J\).
+The others cost \(O(n^3 L^{0.2})\) by \cite[(2.1)]{price}. This contradicts
+Lemma~\ref{lem:ab-comparison} on the remaining \((1-o(1))n^2\)
+segments. Hence \(E=F\), and \(F\) cannot be real since a collinear set
+determines at least \(n-1\) distances. For the last claim take instead
+the field generated by all unit-modulus elements on which the embeddings
+agree. This field is proper since it lies in the equalizer of two distinct
+embeddings. It is stable under conjugation since each generator \(u\)
+satisfies \(\overline u=u^{-1}\). Thus the same count applies without
+any multiplicity restriction.
+\end{proof}
+
+\subsection{Affine coordinates and the degree bound}
+
+For use in both this subsection and the spatial argument, the extraction
+in \cite[\S5.3, (5.6)--(5.7)]{price} has the following input under
+\eqref{eq:ab-distance}. Keep its hypotheses on grids and admissibility.
+If \(a_0n^2\) segments are omitted and at most \(N\) comparisons among
+the rest are inadmissible, the fraction violating (5.6) is
+\begin{equation}\label{eq:ab-extract}
+   O\left(a_0+\sqrt{C_*(1+N/n^3)/\sqrt L}\right).
+\end{equation}
+Indeed all internal comparisons of the remaining violators are among
+those \(N\) or the \(O(n^3)\) admissible exceptions in \S5.3.
+Apply Lemma~\ref{lem:ab-comparison}. Alternatively, suppose \(p\)
+bounds the total \(\Pi_0\)-probability of inadmissible comparisons
+on \(P'\), including those involving omitted segments.
+The same argument using both-segment probability then gives
+\(O((p+O_{C_*}(L^{-1/4}))^{1/2})\). The diagonal adds only \(1/n\).
+This supplies the extraction estimates of \S5.3. The population and
+difference-set conclusion (5.7) uses only these exceptional fractions.
+We use the deterministic estimates in \cite[\S\S5.1,
+5.2, 5.4]{price} with their original hypotheses.
+
+\begin{lemma}[Affine estimates with fixed coefficient]\label{lem:ab-affine}
+In \cite[Lemma 6.1 and Proposition 7.1]{price}, replace the distance
+hypotheses by \eqref{eq:ab-distance}. Both
+conclusions hold, including the bound (6.2) for \(W^3\le H\le L^{0.01}\),
+the simultaneous normalization (7.1) for at most \(W^{10}\) embeddings,
+and the endpoint and motion exception probability \(O_{C_*}(L^{-0.01})\).
+\end{lemma}
+
+\begin{proof}
+For the single affine coordinate satisfying (6.1), the chain partition in
+\cite[\S6.1]{price} costs \(O(n^3W)\) comparisons by (2.6).
+The exceptional oriented segments therefore number
+\(O_{C_*}(n^2L^{-1/4}\sqrt W)\) by Lemma~\ref{lem:ab-comparison}.
+The maximal deleted subtrees cost \(n^2L^{-10}\) more pairs.
+For regular segments the dyadic multiplier ranges of \S6.1
+have polynomial cardinality in \(L\). At each level the middle-range
+cost of violating mass comparability is \(O(n^3)\) by (5.5) and the
+singleton estimate of \S6.2. The two ends cost
+\(O(n^3 L^{0.15})\) by (2.1). Consequently the violating fraction is
+\[
+ O_{C_*}\big(L^{-1/4}\sqrt W+L^{(0.15-0.5)/2}\big)=O_{C_*}(L^{-0.15}).
+\]
+The identical bound from \eqref{eq:ab-extract} applies to the popular
+sum test at the chosen level. These are separate estimates at each level,
+so no factor counting all levels is needed. This supplies (6.3);
+the grid growth and slope argument of \S\S6.2--6.3 uses only this
+grid, its population bounds and the comparison upper estimates, giving
+(6.2).
+
+In \cite[\S6.4]{price}, a disk and its enlarged exterior each containing
+at least \(nL^{-0.07}\) points give at least
+\(n^3L^{0.22}/C_*\) comparisons between the crossing segments.
+The ratio partition there costs \(O(n^3)\) in the middle,
+and adding the ends still costs only \(O(n^3 L^{0.15})\).
+This proves the radius restriction. In the last disk test
+of \S6.4, failure would cover all slopes comparing
+\(\gg n^2\) long segments by at most \(e^{5H}\) disks of the radius
+in (6.2). Their middle cost is at most \(n^3e^{-95H}\), and the ends
+again cost \(O(n^3L^{0.15})\), contradicting the lower bound
+\(\gg_{C_*} n^3\sqrt L\). The point losses, including \(O(nL^{-0.07})\)
+for the radius restriction, fit \(O_{C_*}(nL^{-0.06})\).
+
+For simultaneous coordinates take the intersection in \S7.1.
+For \(r\le W^{10}\) the initial loss is \(O_{C_*}(rnL^{-0.06})\)
+points and there are \(O(rn^2e^{-W^3})\) irregular segments.
+The omission of the ends and \(W^{O(1)}\) further tests each costing
+\(O(n^3)\) uses \(O(n^3 L^{0.16})\) comparisons. By
+\eqref{eq:ab-extract} the grid loss in \S7.1 is at most
+\(O_{C_*}(n(re^{-W^3}+L^{-0.17}))\), within the stated
+\(O(n L^{-0.15})\) allowance. For the last hypothesis of the row
+argument in \S7.2, \(n^2 L^{-0.03}\)
+segments still have \(\gg_{C_*} n^3 L^{0.44}\) comparisons after
+discarding irregular segments and before the \(O(n^3L^{0.16})\)
+omissions. Thus more than \(n^3\) remain. This gives (7.6) and the
+maximum determinant normalization in \S7.3.
+
+There are two further comparisons in the induction adding an embedding.
+In the zero-width test on \(Y^2\) in \S7.4 there remain
+\(\gg n^2L^{-0.06}\) segments after irregular and subfield-line
+exclusions by Lemma~\ref{lem:ab-field}. The cost of matching on \(Y\)
+is \(O(n^3Le^{-h})\), \(h=W^{100}\), and the coincident multipliers
+cost \(O(rn^3L^{0.1})\) by that lemma. Together with previous omissions
+these are \(o(n^3 L^{0.38})\). The lower bound is
+\(\gg_{C_*} n^3 L^{0.38}\). In the large-coordinate test on
+\(A\times Y\) there the same lower bound holds and the
+ratio partition costs only \(O(n^3)\) beyond the matching test and
+previous omissions. Hence both contradictions persist. The deterministic
+induction of \S7.4 now loses at most
+\(W^{O(1)}nL^{-0.03}\) further points. The probability cost of
+\(O(n^3 L^{0.16})\) comparisons is \(O_{C_*}(L^{-0.17})\).
+Adding the point and irregular-segment losses by uniform marginals gives
+the required \(O_{C_*}(L^{-0.01})\).
+\end{proof}
+
+\begin{proposition}[Fixed-coefficient Assertion A]\label{prop:fixedA}
+For all sufficiently large \(n\) satisfying \eqref{eq:ab-distance},
+a direct similarity puts \(P\) in a nonreal conjugation-stable number
+field of degree at most \(100W^2\).
+\end{proposition}
+
+\begin{proof}
+Normalize two points to \(0,1\) and take \(F=\mathbb Q(P)\).
+Lemma~\ref{lem:ab-field} supplies the involution. Suppose there are
+more than \(100W^2\) embeddings. In the orbit selection of
+\cite[\S8.1]{price}, the probability loss in
+Lemma~\ref{lem:ab-affine} is \(o(\eta)\) for \(\eta=L^{-0.006}\).
+The two strict tests in any separated orbit therefore still have
+witnesses. The additional losses for \(m=\lceil W^2\rceil\) orbits of
+a nearly compact or nearly real type are \(O(m\eta)\).
+By (6.2) and Lemma~\ref{lem:ab-comparison}, two prescribed slope
+disks at parameter \(W^{450}\) have negligible comparison probability.
+This verifies the last witness test. The real block construction of
+\S\S8.2--8.3 gives (8.2), with \(r=m\) or \(2m\) blocks.
+
+By the probability form of \eqref{eq:ab-extract}, the fraction of
+points lost in \S8.4 is
+\[
+  O_{C_*}((L^{-0.01}+m\eta+L^{-1/4})^{1/2})
+       =O_{C_*}(L^{-0.0025}).
+\]
+The extra
+\(O(n^3Le^{-h})\) exclusions have smaller probability.
+For the projected size test, a fraction at least \(L^{-0.001}\) of
+segments has internal probability at least \(L^{-0.002}\).
+Subtracting \(O_{C_*}(L^{-0.0025})\) exceeds the probability of
+any \(n^3\) comparisons for large \(n\), verifying the test of \S8.4.
+For the contraction selection in \S8.5, the retained count
+is \(\gg_{C_*} n^3\sqrt L\). The largest of at most \(e^{30m H_0}\)
+bins thus exceeds the \(O(mn^3e^{-100m H_0})\) forbidden cost.
+These inputs give the grid estimate (8.8) by \S\S8.5--8.6.
+
+Condition on the retained comparisons. Lemma~\ref{lem:ab-comparison}
+permits the parameter \(2W\) in (2.4). The entropy error per endpoint
+in \S8.7 is \(o(1)\) since \(O_{C_*}(L^{-0.0025})\) times the log
+label count \(O(L^{0.0015})\) tends to zero, as does the binary entropy
+of the error. The mutual information costs \(O(W)\) by (2.5).
+Thus the scale selection of \S8.7 applies, with
+\(2W+\log(L^{0.08})=o(r)\). The distance-independent entropy
+obstruction \cite[Proposition 4.1, using Proposition 3.1 and
+Lemma 3.2]{price} gives the contradiction. A finitely generated
+extension of \(\mathbb Q\) of positive transcendence degree has
+infinitely many complex embeddings, by varying a transcendence basis.
+The bound on embeddings therefore proves the proposition.
+\end{proof}
+
+\subsection{Spread and the difference set}
+
+\begin{lemma}[Spatial spread]\label{lem:ab-spread}
+In \cite[Proposition 10.1 and Lemma 10.2]{price}, the conclusion
+(10.1), the exclusion (10.4), and the reference estimate in \S10.9
+hold with the distance bound \(C_* n/\sqrt L\) throughout.
+In particular, after a similarity and the removal of
+\(O_{C_*}(n/W^4)\) points the remaining points lie in the unit disk and
+each disk of radius \(n^{-1/2}\le r\le 1\) contains at most
+\(n F_0 r^{1.35}\) of them, where \(F_0=\exp(W^{6100})\).
+\end{lemma}
+
+\begin{proof}
+The two-orientation estimates in \cite[\S9, Lemma 9.1 and
+Proposition 9.2]{price} and the grid implication (10.2) in \S10.1
+do not assume a bound on \(D(P)\).
+For the initial scales in \S10.2 use Lemma~\ref{lem:ab-affine}
+on the physical coordinate. The two ends of the multiplicity range cost
+\(O(n^3L^{0.15})\), hence the point loss per grid by
+\eqref{eq:ab-extract} and (5.7) is \(O_{C_*}(nL^{-0.175})\),
+within \(O(nL^{-0.15})\). Internal comparisons number
+\(\gg_{C_*} n^3\sqrt L\), since the set has size \((1-o(1))n\).
+Subtracting the ends and \(O(n^3Le^{-W^{100}})\) for the two motion
+tests preserves this order. Thus (6.2) excludes concentration about
+\(1,-1\) and separates two rotations in the chosen arc as in
+\S10.2. In particular the mass bound (10.3) follows, the
+\(O(W)\) grids together with the initial restriction costing
+\(O_{C_*}(nL^{-0.05})\) points.
+
+For (10.4) keep \(n\) as the reference size even when the working set
+has size \(n/W^5\). The mean square bound (10.5) and the exclusions
+in \S10.4 use the spatial and cell bounds of (10.4), independently of
+its distance inequality. The line cap for every further subset is
+\(1+C_*n/\sqrt L\), by distances from a terminal point on the line.
+Thus at the cutoff \(J=L^{0.10}\) the dyadic count of
+lines with \(\ge j\) points used in \S10.5 costs at most
+\[
+  O\big(n^2/J+n(1+C_*n/\sqrt L)\big)=O_{C_*}(n^2L^{-0.10})
+\]
+segments. With these segments removed, the two-order eligibility
+test (10.7) costs \(O(n^3L^{0.10})\) comparisons by \S10.4 and (9.7).
+Any segment family whose internal comparisons all fail, even with
+another \(O(n^3)\) exclusions, therefore has size at most
+\[
+   O\big((D(P)n^3L^{0.10})^{1/2}\big)=O_{C_*}(n^2L^{-0.20}).
+\]
+In \S10.5 the extra cost for mismatched cells is
+\(O(n^3 L^{-24})+o(n^3)\). The argument also applies to
+the long pairs failing both popularity tests in \S10.6,
+where the cost is \(O(n^3)\). Restoring the rich-line exception
+gives \(O_{C_*}(n^2 L^{-0.10})\) in each case. This is
+\(o((n/(10W^5))^2)\), and the median deletion costs
+\(O_{C_*}(n W^5 L^{-0.10})=o(n/W^5)\).
+
+The representative-energy and piece extraction in \S\S10.6--10.8
+use these bounds on each union of whole cells of size
+\(\ge n/(10W^5)\). They do not sum exceptional sets over extractions.
+The union of the pieces in \S10.8 has \(\gg n/W^5\) points,
+so even after the rich-line deletion it has \(\gg n^2/W^{10}\)
+segments. These yield \(\gg_{C_*}n^3\sqrt L/W^{20}\) comparisons,
+which dominates both the \(O(n^3L^{0.10})\) eligibility losses
+and the \(O(n^3 W^{200000})\) bound for the small number of arcs
+in \S10.8. This gives the two separated motions required
+there. Then (10.2) forces
+\(\log |X|\ge(2-o(1))\log R\) against the upper bound
+\((1.42+o(1))\log R\) there, proving the exclusion.
+Consequently at each refinement in \S10.9 fewer than
+\(n/W^5\) points lie in the cells to be removed, proving (10.1)
+over the \(O(W)\) refinements. Finally the reference choice
+in \S10.9 applies to the \(O(n^3L^{0.1})\) exclusions
+by Lemma~\ref{lem:ab-comparison}, with at most
+\(O_{C_*}(n^2L^{-0.2})\) further exceptional segments.
+\end{proof}
+
+\begin{lemma}[Unrestricted residue estimates]\label{lem:ab-residues}
+Under \eqref{eq:ab-distance} the unrestricted regimes in
+\cite[\S\S13 and 15]{price} give the conclusions of Propositions
+13.1, 15.1 and 16.1 there, with their other hypotheses unchanged.
+If \(P\) lies in a conjugation-stable number field of degree at
+most \(100W^2\), then for each fixed \(0<\theta<1/4\) there is a
+subset \(V\) of size \((1-o(1))n\) with
+\[
+                            |V-V|\le n\exp(L^\theta).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(S=L,\ H=L^{0.005}\), the hypothesis in
+\cite[\S11.1]{price} holds even for arbitrary
+segment sets of area at least \(L^{-0.02}\), where area means
+cardinality divided by \(n^2\). Indeed Lemma~\ref{lem:ab-comparison}
+gives at least \(n^3L^{0.46}/C_*>n^3L^{0.40}\) comparisons.
+This verifies the unrestricted alternative in \S13. The local
+estimates of Propositions 11.1 and 12.1, and the deletion tests in
+Proposition 13.1, use only this comparison hypothesis. Lemma 14.1
+is independent of the distance count.
+
+For Proposition 15.1 intersect the resulting set with the spread set
+of Lemma~\ref{lem:ab-spread}, using the similarity only for the
+incidence estimates. The only additional lower count is in the stopping
+test of \S15.4. If the first rule removed
+\(n L^{-0.02}\) or more points, their internal nonzero segments
+remaining after \(O_{C_*}(n^2 L^{-0.1})\) rich-line exclusions
+would number \(\gg n^2 L^{-0.04}\). Thus they have
+\(\gg_{C_*}n^3 L^{0.42}\) comparisons. The tested range in either
+orientation contributes \(O(n^3 L S^{-30})\) by (15.8), the high
+tail \(O(n^3\log S)\) by (15.3), and the low range in both
+orientations \(O(n^3 L^{0.1})\) by \S10.9 as proved above.
+The contradiction prevents the stop. The suffix and moment estimates
+then use (15.8) on the completed intervals.
+In the order allocation argument of Proposition 16.1 the exclusions
+in \S16.1 cost \(O(n^3 L^{0.1})\) comparisons per group.
+The reference choice above costs \(O_{C_*}(n^2L^{-0.2})\) segments
+per group, even after the preceding restrictions. There are only
+\(O(W)\) groups. In particular this loss is
+\(O_{C_*}(n^2L^{-0.19})\), and the conclusion with some positive
+power saving follows from the unchanged order lists in \S16.1.
+Proposition 17.1 uses the local comparison hypothesis, already verified.
+
+We finish the fixed-coefficient form of \cite[Proposition 18.1]{price}.
+In \S18.1 the oriented witnesses of area \(\rho\) cost
+\(O_A(n^3 W)\) comparisons by (2.6), with \(A\) the fixed
+prime threshold exponent. Hence
+\(\rho^2\sqrt L\ll_A C_* W\), so the simultaneous order and
+archimedean level lists lose \(O_{A,C_*}(n^2 L^{-1/4}\sqrt W)\)
+segments. Fix \(0<\gamma<\theta/4\). Apply the order bound of
+Proposition 16.1 with \(\gamma\) and then Proposition 17.1 as
+in \S18.2. The degree bound gives \(d\le L^{\gamma/10}\)
+eventually and the at most \(d\) applications of the latter have
+combined loss \(o(n^2)\). The finite orders give at most
+\(\exp(2L^\gamma)\) choices of principal ideal per squared length.
+The embedding bins and bounded-unit count in \S18.2
+contribute at most \(\exp(O_A(dW+d^2))\) more as a factor.
+Since \(D(P)\le n\) for large \(n\), the displacement set \(M\)
+on the surviving segments in both orders has size
+\(\le n\exp(3L^\gamma)\). As only \(o(n^2)\) segments were deleted,
+all but \(o(n)\) vertices of the surviving set \(U\) miss at most
+\(|U|/4\) neighbors. Each difference of these good vertices has
+at least \(|U|/2\) distinct representations in \(M-M\) via common
+neighbors. The asserted bound follows from
+\(2|M|^2/|U|\le n\exp(L^\theta)\).
+\end{proof}
+
+\subsection{Compressing heights and constructing a box}
+
+\begin{lemma}[Height compression]\label{lem:ab-heights}
+Under \eqref{eq:ab-distance} and the field conclusion of
+Proposition~\ref{prop:fixedA}, the conclusions of
+\cite[Proposition 21.1 and \S21.5]{price} hold for each sufficiently
+small fixed \(\rho>0\). In particular, after a similarity and passage
+to \((1-o(1))n\) points, relabeling their size and logarithm by \(n,L\),
+the points are integral in their normalized difference field \(K\),
+with
+\[
+ \max_{z\in P,\sigma}\log^+|\sigma z|\le\exp(L^\rho),
+ \qquad \kappa=\max(1,\log(|P-P|/n))\le L^\rho .
+\]
+They admit the proper progression and cover of (21.1) in that paper.
+\end{lemma}
+
+\begin{proof}
+Use \(0<\xi<\min(0.01,\rho/10)\), \(\epsilon=\xi/10000\),
+and apply Lemma~\ref{lem:ab-residues} with \(\theta<\epsilon/100\).
+After relabeling, \(\kappa\le L^{\epsilon/50}\) and
+\(d\le200 W^2\). The proper progression estimate
+\cite[(5.3) and \S21.4]{price} gives the preliminary
+cover (21.3), since its rank, log size excess and log covering
+number are \(O(\kappa^6\log(2+\kappa))\) and doubling the widths
+costs at most the rank times \(\log 2\) in log size.
+
+In the preliminary assertion of \cite[\S21.2]{price}
+allow any fixed distance coefficient. The short-relation and
+moving-factor estimates, Lemmas 19.1 and 20.1 there, and the
+content test of \S21.1 require no distance hypothesis.
+Applied to (21.3), the segment exclusions of \S\S21.2--21.3
+remove \(o(n^2)\) segments and give the multiplier list (21.6)
+for the remaining bad segments. In every comparison of two of them,
+at least one orientation uses this list of size \(\exp(O(L^{2\tau}))\)
+with \(0<3\tau<1/2\) as chosen in \S19.
+For each listed multiplier and orientation the sum of match
+multiplicities over translations is \(n^2\). Thus those with
+\(k_g<n\exp(-L^{3\tau})\) cost at most
+\(n^3\exp(O(L^{2\tau})-L^{3\tau})=o(n^3)\) in all.
+For larger multiplicities sum (2.1) over the entire range in
+each orientation, at cost \(O(n^3(1+L^{3\tau}))\). Consequently
+the number \(B_0\) of remaining bad segments satisfies
+\[
+   (B_0/n^2)^2\ll C_* L^{-1/2}(1+L^{3\tau})=o(1).
+\]
+This is the smallness needed in \S21.3. Restoring the
+\(o(n^2)\) exclusions leaves a base point with \((1-o(1))n\)
+good partners. The common clearing of long coefficients and
+residual offsets there therefore gives the
+preliminary log-height bound \(\exp(L^\xi)\).
+
+Translate one of these integral points to zero. For a nonzero
+integral difference \(\alpha\), multiply by
+\(|N_{K_{\rm old}/\mathbb Q}(\alpha)|/\alpha\).
+The multiplier is integral and
+the new points lie in the field generated by the difference ratios
+to \(\alpha\). This field is stable under conjugation by
+Lemma~\ref{lem:ab-field} applied to the retained points normalized
+by \(\alpha\). The degree has not increased, and the norm formula
+bounds the log sizes by \(O((d+2)(1+\exp(L^\xi)))\). Subset
+restriction before the similarity can increase \(\kappa\) by at
+most \(o(1)\). Thus a fresh application of (5.3) gives (21.1),
+including \(r+|\log(|B|/n)|+\log(2|A|)\le L^\rho\) for the
+progression \(B\) and offsets \(A\).
+
+Finally let \(R=L^a,\ 0<a<0.01,\ \rho<a/100\).
+The largest width has \(\log M_1\ge L^{1-2\rho}\) by the size and
+rank bounds. Freeze all widths below \(e^{R^{0.4}}\) and the
+offsets. The resulting cover has at most
+\(\exp(O(L^\rho(1+R^{0.4})))\) cosets of \(\beta_1 K_1\),
+where \(K_1\) is generated by the wide coefficient ratios to
+\(\beta_1\). The square of this number is less than
+\(\exp(L^{0.2})\). Two matches of every motion reaching the latter
+threshold therefore have the same pair of source and target cosets.
+Their differences show that the multiplier lies in \(K_1\).
+Lemma~\ref{lem:ab-field} gives \(K_1=K\), as required.
+\end{proof}
+
+\begin{proposition}[Rotation model with fixed coefficient]\label{prop:fixed22}
+Assume the hypotheses of \cite[Proposition 22.1]{price},
+replacing the distance bound in \S22.1 by \eqref{eq:ab-distance}.
+In particular (22.1)--(22.3) hold, \(R\to\infty\),
+\(R\le L^{0.01}\), \(d=R^{o(1)}\), \(\omega\sqrt L\ge R^{0.4}\),
+and at least \(c_{\rm ret}\omega n^2\) nonzero passing segments
+are retained in at most \(D(P) R^{0.04}\) colors refining length,
+where \(c_{\rm ret}>0\) is fixed.
+A direct similarity puts \(\gg n\) points into a box
+of parameter \(R^{20}\) in a conjugation-stable subfield of \(K\),
+with the original \(n\) in the volume bound.
+If the first range of (22.2) also has the lower bound \(c_0 ab\),
+\(c_0>0\) fixed, and at most \(O(\omega n^2 R^{-0.04})\)
+passing pairs are unretained, the loss is \(O(nR^{-0.03})\).
+For fixed counting constants the additional threshold on \(R\) is
+at most \((A_1 C_*)^{15}\) for a sufficiently large \(A_1\)
+depending on those constants, including \(c_{\rm ret}\).
+\end{proposition}
+
+\begin{proof}
+Use the rotation, module and two-witness estimates of
+\cite[\S\S22.2--22.6]{price}.
+We spell out the interface with the color count.
+The rotations of small height and the insignificant motions in
+\S22.2 cost \(O(\omega n^3 R^{0.21})\) comparisons by
+the passing upper bounds in (22.2). The exceptional pairs of
+rotation and displacement in \S22.5 cost \(o(\omega n^3 R^{-100})\)
+comparisons by the partition and (22.2) in \S22.6.
+These bounds and the exceptions allowed in (22.3) do not require
+the number of colors. With \(\mathcal E\) defined in (22.12),
+all same-color comparisons on retained segments outside
+\(\mathcal E\) are among those exceptions. Let \(M\) count these segments.
+Choose \(A_2\ge1\) so that the sum of the preceding exceptional counts, including (22.3), is at most \(A_2\omega n^3R^{0.21}\). Cauchy--Schwarz over at most \(D(P)R^{0.04}\) colors gives
+\[
+   M^2\le D(P)R^{0.04} A_2\omega n^3R^{0.21},
+   \qquad
+   \frac{M^2}{\omega^2n^4}
+     \le\frac{A_2 C_* R^{0.25}}{\omega\sqrt L}
+     \le A_2 C_* R^{-0.15}.
+\]
+The square root is at most \(\min(c_{\rm ret}/2,R^{-0.04})\)
+for \(R\ge(A_1 C_*)^{15}\) with \(A_1\ge\max(A_2,(2/c_{\rm ret})^{5/3})\), since \(15(0.15-0.08)>1\).
+Thus \(\mathcal E\) contains at least
+\(c_{\rm ret}\omega n^2/2\) passing pairs. In particular the
+space \(W_0\) of \S22.3, which has a long generator, has dimension
+one, since the definition makes \(\mathcal E\) empty in higher
+dimension.
+
+For clarity, partition by the labels \((s_p,\psi([x_p]))\)
+as in \S22.6. There are at most \(e^{R^{11}}\) labels.
+By (22.12) each has at most \(e^{O(R^{0.01})}\) partner labels
+in either role, and \(\mathcal E\) is a union of the corresponding
+products. Those in \(\mathcal E\) with one part of relative size
+less than \(e^{-R^{0.32}}\) have total area at most
+\(2e^{O(R^{0.01})-R^{0.32}}\), by summing over the opposite part.
+For such products with both parts of mass at least \(e^{-R^{30}}\)
+the second bound of (22.2) makes the passing count
+\(o(\omega n^2/R)\). For smaller parts the last bound gives at most
+\(\omega n^2 R^{C_0} e^{2R^{11}-0.95 R^{30}}\) in total.
+The first bound on the remaining products now gives
+\(|\mathcal E|\gg n^2\).
+
+Under the extra assumptions the passing count outside \(\mathcal E\)
+is \(O(\omega n^2 R^{-0.04})\), by the estimate for \(M\) and the
+unretained count. For the union of all parts of mass less than
+\(e^{-R^{0.32}}\), its product with \(P\) therefore has passing
+count \(O(\omega n^2R^{-0.04})\), including the negligible part
+inside \(\mathcal E\). The lower bound in (22.2) makes the mass
+of this union \(O(R^{-0.04})\) if it reaches the threshold,
+and otherwise this is automatic. On products of the remaining
+parts outside \(\mathcal E\) sum the same lower bound.
+Hence \(|\mathcal E|\ge (1-O(R^{-0.04}))n^2\).
+In either case fix a second point with at least the average number
+of first partners. The fractional ideal and radius construction
+of \cite[\S22.7]{price} applies to every one
+of these partners via the same translation and division by
+\(\gamma\ne0\). This proves both conclusions.
+\end{proof}
+
+\begin{proposition}[Fixed-coefficient Assertion B]\label{prop:fixedB}
+Fix \(0<\delta<0.01\). For all sufficiently large \(n\)
+under \eqref{eq:ab-distance} there is a subset of size at least
+\(c_B(C,\delta)n\), where one may take \(c_B(C,\delta)=1/5\), admitting a box in the
+sense of \cite[Definition 1.2]{price} of parameter \(L^\delta\)
+and degree at most \(100W^2\). The size in the volume bound
+is that of the subset. The logarithms \(L,W\) in the parameter
+and degree bounds refer to the original size.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:fixedA} and then
+Lemma~\ref{lem:ab-heights}. As in \cite[\S25]{price},
+put \(a=\delta/100,\ \eta=a/10^5\), and take
+\(0<\rho<\eta/10^4\) sufficiently small for the height lemma.
+After this restriction use \(n,L,W\) temporarily for the retained
+set and take
+\[
+    R=L^a,\qquad X=L^{1-\eta},\qquad H_*=\exp(2L^\rho).
+\]
+Here \(C_*=C\) denotes the original coefficient, so the new one is at most \(2C_*\).
+The field is nonreal because \(n-1>2C_*n/\sqrt L\) for large \(n\) excludes collinearity. Its degree \(d\le200W^2=R^{o(1)}\)
+is no larger than its initial degree. The height lemma gives (22.1),
+\(\log M_1\ge L^{1-2\rho}\), the wide generation property,
+and the required log-height bound \(H_*\) for points, generators
+and offsets. Indeed the generators belong to \(2(P-P)\), and the offsets belong to \(A\subseteq P\) by (21.1). Thus their log sizes are at most \(\exp(L^\rho)+\log 4\le H_*\).
+All subsequent size estimates can therefore use
+\cite[Lemmas 23.1--23.3 and 24.1]{price}.
+
+In particular the exclusions and lists in \cite[\S\S25.1--25.2]{price}
+apply without a distance hypothesis.
+They control the joint list at the small primes in (22.3).
+For the height bound, once at most \(\exp(R^{1.1})\) rotations
+remain, the cost of those of height exceeding \(R^2\) is at most
+\[
+ n^3 \exp(R^{1.1}+O(\kappa)-cR^2/d)
+           =o(\omega n^3 R^{-100})
+\]
+by (22.4) on \(P-P\), whenever \(1/\omega\) grows at most
+polynomially in \(R\). Here each source displacement and rotation
+allows at most \(n^2\) choices of initial points.
+
+When \(\log|\operatorname{disc} K|\ge R^{0.8}\), all pairs pass
+and \(\omega=1\). In \S25.3, the mean \(O(dW)\) for the number
+of eligible hits costs \(o(n^2)\) segments above the
+\(\lceil d W^5\rceil\) cutoff. Thus at least \(n^2/2\) nonzero
+segments remain for large \(n\). Color them by length.
+The small multiplicities in (25.3) cost \(O(n^3R^{0.09})\)
+comparisons. The large denominator estimate of \S25.3
+costs at most \(n^3\exp(8\kappa+O(R^{0.13})-R^{0.5})\),
+and the list there leaves at most \(\exp(R^{1.1})\)
+rotations. This verifies the color and exception bounds of
+Proposition~\ref{prop:fixed22}, since \(\sqrt L\ge R^{0.4}\).
+
+In the other case use the one-sided prime tests of \S25.4.
+Equations (25.4)--(25.5) and the passing proportion on rectangles
+there use only the congruence estimates. In their notation,
+\[
+ \mu\le\log(X/R)+O(1),\qquad
+ \omega=(1+o(1))e^{-\mu/2}.
+\]
+Since \(X\le L\), this gives
+\(\omega\sqrt L\gg (RL/X)^{1/2}\ge R^{1/2}\).
+Thus \(\omega\sqrt L\ge R^{0.4}\) eventually and \(1/\omega\)
+is polynomially bounded in \(R\), with \(a\) fixed. The first range
+of (22.2) follows from the two-sided estimate of \S25.4.
+The trivial count gives both other ranges after increasing the fixed
+exponent \(C_0\).
+
+The step sensitive to the number of lengths is the marking in
+\S25.5. For a given length two segments are
+incompatible if their orders disagree at some prime above \(p>Y\)
+outside the preliminary exceptional set \(S_0\), with \(Y\) as
+in \S25.2. The preliminary exclusions together with (25.3)
+bound these incompatible comparisons by \(O(n^3R^{0.09})\).
+Choose a reference in every nonempty class and mark its incompatible
+partners as in Lemma~\ref{lem:ab-comparison}. The marked fraction is
+\[
+   \ll n^{-2}\sqrt{D(P)n^3R^{0.09}}
+      \ll \sqrt{2C_*}\, L^{-1/4+0.045a}
+      \ll_{C_*} L^{-0.249},
+\]
+since \(a<10^{-4}\). Unmarked segments at a length now agree
+in all these very large prime orders.
+
+Choose the avoided sides independently and uniformly.
+A marked segment with \(J_0\) hits as in (25.5) passes with
+probability at most \(2^{-J_0}\), including the case of a double
+hit. For any sufficiently small fixed \(t>0\), H\"older's inequality
+and (25.5) bound the expected marked passing fraction by
+\[
+ O_{C_*}(L^{-0.249t/(1+t)})
+       \left(e^{-(1-2^{-1-t})\mu}+O(L^{-100})\right)^{1/(1+t)}.
+\]
+Divide by \(\omega\). The error is negligible since
+\(\mu\le W+O(1)\). The exponent of \(L\) in the main term is
+at most
+\[
+ \frac{-0.249t+(1+t)/2-1+2^{-1-t}}{1+t}.
+\]
+The numerator vanishes at zero and has derivative
+\(-0.249+(1-\log 2)/2<0\) there. The ratio thus tends to zero.
+Fix sides attaining this bound. The count (25.6) of \S25.5
+is uniform in the sides, since the argument there uses only the
+congruence tests and prime sums. Hence the fraction of passing
+pairs with more than \(10\eta W\) of those hits, in units of all
+\(n^2\) pairs, is at most \((1/10+o(1))\omega\). The preliminary
+exclusions cost \(o(\omega n^2)\) by the estimates of \S\S25.1--25.2
+and \(\omega\gg L^{-1/2}\). With the marking loss this leaves
+at least \(\omega n^2/2\) segments for large \(n\).
+
+For primes with \(e^X<p\le Y\) outside \(S_0\), the exclusions
+leave at most one hit ideal over each prime. The squared length
+\(v\tau v\) determines the conjugation orbit of that ideal.
+At a fixed ideal the order of \(v\) is half the order of \(v\tau v\).
+On a two-element orbit the squared length determines the sum of
+the two orders, and only the choice of the occupied side remains.
+For \(p>Y\) outside \(S_0\) the reference has fixed the orders.
+In the tested range the avoided side fixes the allocation on
+each exchanged pair. Thus the refinement by allocations
+in \S25.6 uses at most
+\[
+       D(P)\,2^{10\eta W}\le D(P)R^{0.04}
+\]
+colors. This is a relative bound on colors per length. The ratio list
+of \S25.6 has size at most \(\exp(R^{1.1})\), so the preceding
+height estimate gives (22.3) with the allowed exceptions.
+Proposition~\ref{prop:fixed22} now gives a positive fraction
+in a box of parameter \(R^{20}\) in both cases.
+
+In both cases take \(c_{\rm ret}=1/2\). On the first range of (22.2) the upper factor multiplying \(ab\) can be taken to be \(1+o(1)\), trivially in the first case and by \S25.4 in the second. Thus the proof of Proposition~\ref{prop:fixed22} gives at least \(\omega n^2/4\) passing pairs in \(\mathcal E\), hence \(|\mathcal E|\ge(1/4-o(1))n^2\) after discounting the negligible products. Averaging the second endpoint therefore gives at least \((1/4-o(1))n\) points in the box.
+The relabeling lost \(o(n)\) of the original points, leaving at least one fifth of them for large \(n\). Changing the
+volume bound to the actual final size costs \(O_{C,\delta}(1)\)
+added to the parameter. Since \(R^{20}=L^{\delta/5}\), the resulting
+parameter fits within the original \(L^\delta\) for sufficiently
+large \(n\). The degree never increased. This proves the assertion.
+\end{proof}
+
+\section{Fixed-constant Assertions C and D, a bounded box, and rich lines}\label{sec:fixedCD}
+\paragraph{Conventions.}
+We keep the conventions of \S\ref{sec:notation}: \(C\ge1\) is fixed, \(|P|=n\), \(L=\log(2n)\), \(W=\log L\), and
+\(\mathbf H(C)\) is the hypothesis \(D(P)\le Cn/\sqrt L\).
+``Box of parameter \(T\) and degree \(d\)'' is \cite[Definition 1.2]{price}. We cite Price's statements, sections and
+displayed equations by his numbering (version~1). \(A_1,A_2,\dots\) are absolute constants. When a cited proof is used
+unchanged we say so. Every step where Price uses an upper bound on \(D(P)\) is listed and re-proved below. We
+located these by a complete search of \cite[\S22 and \S\S26--32]{price}. The direct uses are:
+\begin{itemize}
+\item \S22: the hypothesis and the color count of Proposition 22.1, and the Cauchy--Schwarz step on colors in \S22.6,
+  whose saving is reused at the end of \S22.6;
+\item \S27: \S\S27.2--27.3 (color count and the Cauchy--Schwarz step), the reduction at the start of the proof of
+  Proposition 27.1, and its use at the end of \S27.3;
+\item \S28: the hypothesis of Proposition 28.1, the exclusion of a real box field at the start of its proof, the line
+  cutoff in \S28.1, and the final Cauchy--Schwarz step in \S28.7;
+\item \S30: the common-neighbor bound in \S30.3;
+\item \S\S31--32: the relabelled hypothesis at the start of \S31, and the color counts at the start of \S32 and in \S32.4.
+\end{itemize}
+Further uses inherit these bounds: \(\mu_*\) from \(\mu\) in (28.2), and the rectangle estimate in \S29.1 and in the proof
+of Proposition 30.1.
+The lemmas of \S\S9--17 called from these sections in the \emph{box range}
+(Propositions 9.2, 15.1 and 17.1, and \S11 under the rectangle hypothesis of \S11.1) carry no
+hypothesis on \(D(P)\); the distance hypothesis enters them only in the unrestricted range \(S=L\), which is
+treated in Part I.
+
+Price's Proposition 22.1 at constant \(C\) is Proposition~\ref{prop:fixed22} of Part I.
+
+\subsection{Terminal count (Price, Prop.~27.1) at constant \texorpdfstring{\(C\)}{C}}
+\begin{lemma}\label{lem:term}
+\cite[Proposition 27.1]{price} holds as stated, and its proof never needs an upper bound on \(D(P)\). In particular
+\eqref{eq:t1} below,
+\(D(P)\ge A_3^{-1}\,n\omega/T^{116}\) (the first inequality of \cite[(27.1)]{price}), holds for every box of parameter \(T\) (large) and degree \(d\le(\log T)^3\) with \(T^{112}\le L^{1/2}\), as in \cite[\S26 and Proposition 27.1]{price}.
+If moreover \(\mathbf H(C)\) holds and \(T\ge T_1(C):=(A_3C)^{1/54}\), then
+\begin{equation}\label{eq:t2}
+  \omega\le T^{170}/\sqrt L,\qquad \log L-341\log T\le\mu\le\log L+O(1),
+\end{equation}
+which is \cite[(27.2)]{price}.
+\end{lemma}
+\begin{proof}
+Price's comparison in \cite[\S27.3]{price} of the lower bound \(c\omega^2n^4/D(P)\) with the upper bound
+\(O(\omega n^3T^{116})\) gives
+\begin{equation}\label{eq:t1}
+  D(P)\ge A_3^{-1}n\omega T^{-116}.
+\end{equation}
+This uses no upper bound on \(D(P)\), so we run it directly and do not make Price's reduction to \(D(P)\le n/\sqrt L\) at the start of his proof.
+\begin{itemize}
+\item The lower bound \(c\omega^2n^4/D(P)\) is Cauchy--Schwarz over the \(\le D(P)2^{2/\theta}\) colors (\S\S27.2--27.3).
+\item The upper bound \(O(\omega n^3T^{116})\) (\S27.3) uses only the box, the degree hypothesis
+  \(d\le(\log T)^3\), and \S26.
+\end{itemize}
+Both hold for every \(D(P)\).
+Under \(\mathbf H(C)\), \eqref{eq:t1} gives
+\(\omega\le A_3C\,T^{116}/\sqrt L\le T^{170}/\sqrt L\) once \(T^{54}\ge A_3C\). The bounds on \(\mu\) then follow
+verbatim from the end of \S27.3: \(\log\omega=-\mu/2+O(de^{-X})\) gives \(\mu\ge\log L-340\log T-o(1)\), and the
+upper bound is from (23.1).
+\end{proof}
+
+\subsection{Comparisons on rectangles (Price, Prop.~28.1) at constant \texorpdfstring{\(C\)}{C}}
+\begin{lemma}\label{lem:rect}
+\cite[Proposition 28.1]{price} holds with its hypothesis \(D(P)\le n/\sqrt L\) replaced by \(\mathbf H(C)\), provided
+\(T\ge T_2(C):=\max\big(T_1(C),(A_4C)^{1/99000}\big)\) and \(L\ge C^4\).
+\end{lemma}
+\begin{proof}
+Four places use the distance hypothesis.
+
+\emph{(a) The weights.} The bound \eqref{eq:t2} enters \(\mu_*\) through \cite[(28.2)]{price}. By Lemma~\ref{lem:term}
+it holds for \(T\ge T_1(C)\). Raising the lower prime cutoff from \(T^{100}\) to \(Y=T^{1000}\) loses at most
+\(900\log T+O(1)\) in the reciprocal sum, by (23.1). Since \(341+900<1300\), this gives (28.2), and then (28.3)
+holds unchanged.
+
+\emph{(a\('\)) The real case} (start of the proof of Proposition 28.1)\emph{.} If \(K\subset\mathbb R\), the \(n\) points are collinear and give at least
+\(n-1\) distances. This exceeds \(Cn/\sqrt L\), since \(L\ge C^4\) and \(n\) is large.
+
+\emph{(b) The line cutoff} (\S28.1)\emph{.} A line containing \(m\) points of \(P\) gives \(m-1\) distinct distances from
+an extreme point, so \(m\le D(P)+1\le Cn/\sqrt L+1=:m_0\). Count ordered pairs on lines with more than \(L^{0.17}\) points.
+By Szemer\'edi--Trotter, at most \(A_5(n^2k^{-3}+nk^{-1})\) lines contain at least \(k\) points. Dyadic summation over
+\(L^{0.17}\le k\le m_0\) gives at most
+\[
+  A_6\big(n^2L^{-0.17}+nm_0\big)\le A_6\big(n^2L^{-0.17}+Cn^2L^{-1/2}+n\big)\le 2A_6\,n^2L^{-0.17}
+\]
+such pairs, since \(L^{0.33}\ge C\) and \(n\) is large. This is Price's bound \(O(n^2L^{-0.17})\), with the implicit
+constant now \(2A_6\). The rest of \S28.1, and \S\S28.2--28.6, do not use \(D(P)\).
+
+\emph{(c) The final Cauchy--Schwarz step} (\S28.7)\emph{.} With \(D(P)\le Cn/\sqrt L\) in place of \(n/\sqrt L\),
+\[
+  \rho^2\le A_7C\sqrt L\,e^{-\mu_*/2}\big(\eta^{1/5}+e^{-T^3}+L^{-0.015}\big).
+\]
+By (28.2), \(\sqrt Le^{-\mu_*/2}\le T^{650}\). Since \(\rho^2\ge S^{-0.04}=T^{-4\cdot10^6}\), we obtain
+\(\eta^{1/5}\ge S^{-0.04}/(A_7CT^{650})-e^{-T^3}-L^{-0.015}\). For \(T\ge(A_4C)^{1/99000}\) with \(A_4\ge4A_7\), the
+first term is \(\ge 4S^{-0.041}\). The two error terms are \(\le S^{-0.041}\), because \(S\le L^{0.001}\) gives
+\(L^{-0.015}\le S^{-15}\). Hence \(\eta\ge S^{-0.205}>S^{-0.60}\).
+\end{proof}
+
+\begin{lemma}\label{lem:deg}
+\cite[Proposition 29.1]{price} holds under \(\mathbf H(C)\) for \(T\ge T_2(C)\).
+\end{lemma}
+\begin{proof}
+Its only input that uses the distance bound is the whole-square comparison count from Proposition 28.1 (\S29.1),
+which Lemma~\ref{lem:rect} supplies. The lattice inputs of \S29 do not involve \(D(P)\). With it, the entropy cost is still \(A=O(\log T)\) (\S29.1). The rest of the proof
+(\S29.2) is unchanged.
+\end{proof}
+
+\begin{lemma}\label{lem:diff}
+\cite[Proposition 30.1]{price} holds under \(\mathbf H(C)\) for \(T\ge T_2(C)\) with \(T^{50}\ge A_8C\).
+\end{lemma}
+\begin{proof}
+The only use of \(D(P)\) is in \S30.3: \(|\mathcal D|\le D(P)e^{T^{\xi/10}}\le n\omega e^{T^{\xi/10}}\).
+By (26.6) with \(Y=X=T^{100}\), we have \(\omega\ge A_8^{-1}T^{50}/\sqrt L\). So under \(\mathbf H(C)\),
+\(D(P)\le Cn/\sqrt L\le A_8C\,T^{-50}n\omega\le n\omega\). All other steps of the proof are unchanged; they use the
+rectangle bound, supplied by Lemma~\ref{lem:rect}.
+\end{proof}
+
+\subsection{Assertions C and D at constant \texorpdfstring{\(C\)}{C}}
+\begin{proposition}[Assertion \(\mathrm C_C\)]\label{prop:C}
+There are absolute \(\delta_0>0\), \(C_0\), \(A_9\), and \(T_3(C):=(A_9C)^{10^{9}}\) with the following property. Suppose
+\(\mathbf H(C)\), and that \(P\) admits a box of parameter \(T\) and degree \(d\le(\log T)^3\), with
+\(T_3(C)\le T\le L^{\delta_0}\). Then a subset of size at least \(n(1-C_0/(\log T)^4)\) admits a box of parameter
+\(\sqrt T\) and degree at most \((\log\sqrt T)^3\). The field of the new box is a conjugation-stable subfield \(K'\subseteq K\) of
+the field \(K\) of the given box. The new coordinates are obtained from the given ones by \(z\mapsto(z-q)/\gamma\), with \(q\) a
+point of the subset and \(\gamma\in K^\times\).
+\end{proposition}
+\begin{proof}
+Follow Price's proof of Assertion C in \cite[\S\S31--32]{price}, with these changes.
+\begin{enumerate}
+\item \emph{\S\S28--30} are applied to \(P\) under \(\mathbf H(C)\). They are valid by Lemmas~\ref{lem:rect}--\ref{lem:diff}
+  because \(T\ge T_3(C)\ge T_2(C)\) and \(T^{50}\ge A_8C\).
+  The condition \(L\ge C^4\) holds because \(L\ge T^{1/\delta_0}\ge T_3(C)^{1/\delta_0}\). After the relabelling below, \S\S28--30
+  are not used again. On \(P'\) only \S27 (item 3) and Proposition 22.1 (item 4) are applied. In any case, for \(A_9\) large,
+  \(T_3(C)\ge\max(T_1(2C),T_2(2C))\), so every threshold at constant \(2C\) is covered.
+\item \emph{Relabelling} (start of \S31)\emph{.} After deleting \(O(n/(\log T)^{12})\) points the new set \(P'\) has
+  \(n'\ge n/2\) and \(L'\le L\). So \(D(P')\le D(P)\le Cn/\sqrt L\le 2Cn'/\sqrt{L'}\); that is, \(\mathbf H(2C)\) holds for
+  \(P'\). (In Price this step is exactly what the slack \(1/2\) in his hypothesis \(D(P)\le n/(2\sqrt L)\) is for.)
+\item \emph{\S27 afresh at \(T=2T_{\rm old}\)} (start of \S31)\emph{.} Use Lemma~\ref{lem:term} with \(2C\); this needs
+  \(T\ge T_1(2C)\).
+\item \emph{\S32 colors} (start of \S32 and \S32.4)\emph{.} There are at most \(D(P')R^{0.04}\) colors. Proposition 22.1 is applied in the form
+  of Proposition~\ref{prop:fixed22} with \(2C\), which needs \(R=(2T_{\rm old})^{1/10000}\ge(2A_1C)^{15}\). This holds for
+  \(T_{\rm old}\ge T_3(C)\) with \(A_9\ge2A_1\).
+\item \emph{Field.} Proposition~\ref{prop:fixed22} puts the points into a conjugation-stable subfield \(K'\subseteq K\), via the coordinate
+  change \(p\mapsto(p-q)/\gamma\) of \cite[\S22.7]{price}, with \(q\) fixed and \(\gamma\ne0\). For any \(p\ne q\), we have
+  \(p-q\in K\) and \((p-q)/\gamma\in K'\subseteq K\), so \(\gamma\in K^\times\).
+\end{enumerate}
+No other step of \S\S31--32 involves \(D(P)\). The estimates \(\omega_*\sqrt L\ge R^{0.4}\) and
+\(\omega/\omega_*\ll T^{50}\) (\S32.4) and the two-sided passing bounds (\S32.3) are independent of \(D(P)\).
+The conclusion at the end of \S32.4 then follows verbatim, at every fixed \(T_{\rm old}\ge T_3(C)\). The \(R\to\infty\) notation of
+Proposition 22.1 does not mean that \(T\) must tend to infinity at the stopping index.
+\begin{itemize}
+\item Price's Assertion C is stated for \(T\) above an absolute threshold.
+\item The end of \S32.4 records that, in the improvement step (where \(R=(2T_{\rm old})^{1/10000}\) and \(d\le(\log T_{\rm old})^3\)), every
+  requirement is either a lower threshold on \(T_{\rm old}\) or a consequence of the scale restriction \(T_{\rm old}\le L_{\rm old}^{\delta_0}\).
+\item Our only additional requirements are the \(C\)-dependent thresholds above. All of them are implied by \(T_{\rm old}\ge T_3(C)\).\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Assertion \(\mathrm D_C\)]
+Price's Assertion D is the lower bound \(D(P)\ge(n/\sqrt L)\exp(-T^{110})\), which he deduces from (27.1). By
+Lemma~\ref{lem:term}, (27.1) holds for every \(D(P)\), so Assertion D holds as stated and needs no change. In the inverse
+direction, (27.1) is used only to deduce (27.2) under \(\mathbf H(C)\).
+\end{remark}
+
+\subsection{Iteration to a bounded parameter}
+We use Part I. Proposition~\ref{prop:fixedB}, which includes Proposition~\ref{prop:fixedA}, gives the following
+for each fixed \(0<\delta<0.01\) and \(n\ge n_B(C,\delta)\): under \(\mathbf H(C)\), after a direct similarity a subset of
+size \(\ge c_Bn\) admits a box of parameter \(L^\delta\) and degree \(\le100W^2\). Here one may take the absolute constant
+\(c_B=1/5\). We fix \(\delta_0=10^{-13}\) (as Price suggests at the end of \S32) and \(\delta=\delta_0/4\).
+
+\begin{proposition}[Bounded box]\label{prop:iter}
+There are \(T_*(C)<\infty\), an absolute \(c_*>0\) and \(n_*(C)\) such that the
+following holds for \(n\ge n_*(C)\). If \(\mathbf H(C)\) holds, then after a direct similarity a subset \(P_*\subseteq P\)
+with \(|P_*|\ge c_*n\) admits a box of parameter \(T_\infty\le T_*(C)\) and degree \(\le(\log T_*(C))^3\).
+One may take \(c_*=c_B/2=1/10\) and
+\[
+  T_*(C)=\max\Big(T_{\rm abs},\ T_3(C_{\rm it}),\ \exp\big((32C_0/15)^{1/4}\big)\Big),\qquad C_{\rm it}:=2C/c_B=10C,
+\]
+where \(T_{\rm abs}\) is the absolute threshold of Assertion C.
+\end{proposition}
+\begin{proof}
+\emph{Start.} Apply Proposition~\ref{prop:fixedB}. This gives \(P_0\) with \(n_0=|P_0|\ge c_Bn\) and a box of
+parameter \(L^{\delta}\). Enlarge the parameter to \(T_0:=(\log 2n_0)^{\delta_0/2}\ge L^\delta\); enlarging preserves the
+box conditions (\cite[Definition 1.2]{price}). For large \(n\) we have \(100W^2\le(\log T_0)^3=(\delta_0/2)^3(\log\log 2n_0)^3\) and
+\(T_0>T_*(C)\).
+
+\emph{Constants along the iteration.} Every set \(P_i\) produced below satisfies \(P_i\subseteq P\) and
+\(n_i:=|P_i|\ge c_Bn/2\). So \(L_i\le L\) and
+\[
+  D(P_i)\le D(P)\le Cn/\sqrt L\le Cn/\sqrt{L_i}\le C_{\rm it}n_i/\sqrt{L_i}.
+\]
+That is, \(\mathbf H(C_{\rm it})\) holds for every \(P_i\).
+
+\emph{Steps.} Put \(T_{i+1}=\sqrt{T_i}\). While \(T_i>T_*(C)\), apply Proposition~\ref{prop:C} with constant \(C_{\rm it}\) to
+\(P_i\). Its hypotheses hold:
+\begin{itemize}
+\item \(T_i\ge T_3(C_{\rm it})\) and \(T_i\) is above Price's absolute threshold;
+\item \(T_i\le T_0\le(\log 2n_i)^{\delta_0}\) for large \(n\);
+\item \(d_i\le(\log T_i)^3\), inductively.
+\end{itemize}
+It returns \(P_{i+1}\) with \(n_{i+1}\ge n_i(1-C_0/(\log T_i)^4)\), a box of parameter \(T_{i+1}\), and degree
+\(\le(\log T_{i+1})^3\).
+
+\emph{Stopping.} Stop at the first \(j\) with \(T_j\le T_*(C)\); it exists because \(T_i\to1\). Since
+\(\log T_i=2^{j-1-i}\log T_{j-1}\) and \(T_{j-1}>T_*(C)\),
+\[
+  \sum_{i<j}\frac{C_0}{(\log T_i)^4}\le\frac{C_0}{(\log T_{j-1})^4}\sum_{k\ge0}2^{-4k}
+     \le\frac{16C_0}{15(\log T_*)^4}\le\frac12 .
+\]
+So \(n_j\ge n_0/2\ge c_Bn/2\). This also justifies the inductive claim \(n_i\ge c_Bn/2\) used above. Take
+\(P_*=P_j\) and \(T_\infty=T_j\le T_*(C)\).
+\end{proof}
+
+\subsection{Normalization of a bounded box}
+\begin{lemma}\label{lem:norm}
+Let \(V\subset\mathbb C\), \(|V|=m\ge2\), admit a box of parameter \(T\) and degree \(d\) with field \(K\). Then:
+\begin{enumerate}
+\item \(K\) belongs to the finite set \(\mathcal F(T)\) of conjugation-stable fields \(K\subset\mathbb C\) with
+  \(\log|\operatorname{disc}K|\le T\) (Hermite--Minkowski).
+\item There are \(M=M(T)\) and a direct similarity \(\phi(z)=\gamma z+\beta\) of \(\mathbb C\) (\(\gamma\in\mathbb C^\times\)) such
+  that \(\phi(V)\subseteq\Oc_K\) and \(|\sigma\phi(z)|\le Mm^{1/d}\) for every \(z\in V\) and every embedding
+  \(\sigma:K\to\mathbb C\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Price's Definition 1.2 records the degree \(d\) of \(K\). The cutoff \(d\le(\log T)^3\) of Assertions C and D is a separate
+hypothesis, and no separate bound on the degree is needed here. Indeed \(\log|\operatorname{disc}K|\le T\) and Minkowski's lower bound
+\(|\operatorname{disc}K|\ge(\pi/4)^d(d^d/d!)^2\) (for \(d\ge2\)), which gives \(d\ll1+T\). Hermite's theorem then leaves finitely many
+fields, each with finitely many embeddings into \(\mathbb C\). (In our application Proposition~\ref{prop:iter} also
+supplies \(d\le(\log T_*)^3\).)
+
+(2) The box comes after a direct similarity (Price's Definition 1.2), which we include in \(\phi\). Let \(\mathfrak a\) and \(R_\sigma\) be
+the box ideal and radii.
+\begin{itemize}
+\item \emph{Denominators.} Put \(N_T:=\operatorname{lcm}(1,\dots,\lfloor e^T\rfloor)\). Then \(N_Tz\in\mathfrak a\) for
+  all \(z\in V\).
+\item \emph{Class representative.} Fix, for each \(K\in\mathcal F(T)\), integral representatives of the ideal classes
+  with norm at most the Minkowski bound. Write \(\mathfrak a=\lambda\mathfrak b\) with \(\lambda\in K^\times\) and
+  \(\mathfrak b\) a fixed representative. Then \(z\mapsto N_Tz/\lambda\) maps \(V\) into \(\mathfrak b\subseteq\Oc_K\).
+  Here \(K\subset\mathbb C\) via the identity embedding, so multiplication by \(\lambda^{-1}\) is the direct
+  similarity \(w\mapsto\lambda^{-1}w\) of the plane.
+\item \emph{Radii.} The new radii are \(R'_\sigma=N_TR_\sigma/|\sigma\lambda|\), and
+  \[
+    \prod_\sigma R'_\sigma=N_T^d\prod_\sigma R_\sigma\,\frac{N\mathfrak b}{N\mathfrak a}\le N_T^d\,me^T\,N\mathfrak b,
+  \]
+  using \(|N_{K/\mathbb Q}\lambda|=N\mathfrak a/N\mathfrak b\) and the box volume bound of Price's Definition 1.2.
+\item \emph{Units.} Index the archimedean places \(v\) with \(e_v=1\) for real and \(e_v=2\) for complex places. Put
+  \(t_v=\frac1d\log\prod_\sigma R'_\sigma-\log R'_v\), so that \(\sum_ve_vt_v=0\). By Dirichlet's unit theorem the
+  vectors \((\log|\sigma_v\varepsilon|)_v\), \(\varepsilon\in\Oc_K^\times\), form a lattice spanning
+  \(\{x:\sum e_vx_v=0\}\). Choose \(\varepsilon\) with \(|\log|\sigma_v\varepsilon|-t_v|\le c_K\) for all \(v\), where
+  \(c_K\) is the diameter of a fundamental domain. Multiplication by \(\varepsilon\) is again a direct similarity of
+  the plane and preserves \(\Oc_K\). The radii become \(R''_v\le e^{c_K}(\prod_\sigma R'_\sigma)^{1/d}\).
+\item \emph{Conclusion.} With \(\phi\) the composite, every \(z\in V\) satisfies
+  \(|\sigma\phi(z)|\le e^{c_K}N_T(e^TN\mathfrak b)^{1/d}m^{1/d}\). Here \(c_K\) and \(N\mathfrak b\) are bounded over
+  the finite set \(\mathcal F(T)\). This gives \(M(T)\).
+\end{itemize}
+Equality of radii at conjugate embeddings is preserved at every step; it is not needed below.
+\end{proof}
+
+\subsection{Rich lines}
+\begin{lemma}\label{lem:lines}
+Let \(K\subset\mathbb C\) be a conjugation-stable field with \(K\not\subset\mathbb R\), of degree \(d\), and let \(\tau\) be
+complex conjugation restricted to \(K\). Let \(\theta\in\Oc_K\setminus\{0\}\) and \(s\ge1\). Let
+\(V\subseteq\Oc_K\) satisfy \(|\sigma z|\le s\) for all \(z\in V\) and all \(\sigma\). Then:
+\begin{enumerate}
+\item The lines of \(\mathbb C\) parallel to \(\theta\) that meet \(V\) number at most
+  \(N_\theta:=(1+4\sqrt d\,s\,|\theta|_K)^{d/2}\), where \(|\theta|_K=\max_\sigma|\sigma\theta|\).
+\item Each such line contains at most \((1+4\sqrt d\,s)^{d/2}\) points of \(V\) when \(\theta=1\), and at most
+  \(N_\theta\) points in general.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let \(K^\pm=\{y\in K:\tau y=\pm y\}\). Since \(\tau\) is an automorphism of order 2 (because \(K\not\subset\mathbb R\)),
+\(\dim_{\mathbb Q}K^\pm=d/2\).
+
+(1) Two points \(z,z'\) lie on a common line parallel to \(\theta\) iff \((z-z')/\theta\in\mathbb R\). Since
+\(\theta\tau\theta=|\theta|^2>0\), this holds iff \((z-z')\tau\theta\in\mathbb R\cap K=K^+\). That is, iff
+\(\psi(z)=\psi(z')\) with \(\psi(z):=z\tau\theta-\tau(z\tau\theta)\in\Oc_K\cap K^-\). For every \(\sigma\),
+\(|\sigma\psi(z)|\le2s|\theta|_K\).
+
+Embed \(K\otimes\mathbb R\) in \(\mathbb R^d\) by the Minkowski map \(j\). Then \(\Lambda^-:=j(\Oc_K\cap K^-)\) is a lattice
+of rank \(d/2\) in the subspace \(j(K^-\otimes\mathbb R)\). Its nonzero vectors have Euclidean norm \(\ge1\), since a
+nonzero algebraic integer has \(\max_\sigma|\sigma y|\ge|N y|^{1/d}\ge1\). The values \(j(\psi(z))\) lie in the ball of
+radius \(2\sqrt ds|\theta|_K\) of that subspace. A lattice of rank \(k\) with minimum distance \(\ge1\) has at most
+\((1+2r)^k\) points in a ball of radius \(r\) (disjoint balls of radius \(1/2\)). Hence there are at most \(N_\theta\)
+values of \(\psi\).
+
+(2) For \(\theta=1\), the points on one line differ by elements of \(\Oc_K\cap K^+\) bounded by \(2s\) at every
+embedding. The same packing argument applies in \(j(K^+\otimes\mathbb R)\). For general \(\theta\), the points of one
+line are determined by \(\psi'(z):=z\tau\theta+\tau(z\tau\theta)\in\Oc_K\cap K^+\) once \(\psi(z)\) is fixed, so the same
+count applies.
+\end{proof}
+
+\subsection{Theorem A}
+\begin{theorem}[Theorem A]\label{thm:A}
+For every \(C\ge1\) there are \(c_1=c_1(C)>0\), \(M=M(C)\), and a finite set
+\(\mathcal K_C\) of nonreal conjugation-stable number fields \(K\subset\mathbb C\) such that the following holds. If
+\(|P|=n\) and \(D(P)\le Cn/\sqrt{\log(2n)}\), then:
+\begin{enumerate}
+\item After a direct similarity, at least \(c_1n\) points of \(P\) lie in \(\Oc_K\) for some \(K\in\mathcal K_C\), with
+  every conjugate of modulus at most \(Mn^{1/d}\) (\(d=[K:\mathbb Q]\)).
+\item Some line contains at least \(c_1\sqrt n\) points of \(P\).
+\item For each of two non-parallel directions there are at least \(c_1\sqrt n\) parallel lines, each containing at least
+  \(c_1\sqrt n\) points of \(P\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Small \(n\).} Take \(c_1\le1/n_*(C)\) and include \(\mathbb Q(i)\) in \(\mathcal K_C\). For \(n<n_*(C)\) we have
+\(c_1n<1\) and \(c_1\sqrt n<1\).
+\begin{itemize}
+\item Part 1: translate one point to \(0\in\Oc_{\mathbb Q(i)}\); it has modulus \(0\le Mn^{1/2}\).
+\item Parts 2 and 3: the horizontal and vertical lines through that point each contain \(\ge1\) point.
+\end{itemize}
+Let \(n\ge n_*(C)\).
+\begin{itemize}
+\item \emph{Part 1.} By Proposition~\ref{prop:iter}, a subset \(P_*\), \(|P_*|\ge c_*n\), admits a box of parameter
+  \(T_\infty\le T_*\) and degree \(\le(\log T_*)^3\). Enlarging the parameter to \(T_*\) preserves the box conditions
+  (Price's Definition 1.2). Lemma~\ref{lem:norm} with \(m=|P_*|\le n\) then gives (1), with \(M=M(T_*)\) and
+  \[
+    \mathcal K_C=\{K\in\mathcal F(T_*):K\not\subset\mathbb R,\ [K:\mathbb Q]\le(\log T_*)^3\}\cup\{\mathbb Q(i)\},
+  \]
+  provided the field \(K\) of the box is nonreal (next item). \(\mathbb Q(i)\) is needed only for small \(n\).
+\item \emph{The field is nonreal.} If \(K\subset\mathbb R\), the \(\ge c_*n\) points of \(\phi(P_*)\) are collinear and
+  determine at least \(c_*n-1\) distances. Enlarging \(n_*(C)\) if necessary, this exceeds \(Cn/\sqrt L\) for
+  \(n\ge n_*(C)\).
+\item \emph{Parts 2 and 3.} Apply Lemma~\ref{lem:lines} to \(V=\phi(P_*)\) with \(s=Mn^{1/d}\), for \(\theta=1\) and
+  for one fixed nonreal \(\theta\in\Oc_K\) (chosen once per \(K\in\mathcal K_C\); finitely many choices). The lines
+  parallel to \(\theta\) number at most
+  \[
+    N_\theta\le(1+4\sqrt d\,M\,|\theta|_K)^{d/2}\,n^{1/2}=:A_\theta\sqrt n .
+  \]
+  By Lemma~\ref{lem:lines}(2) each line holds at most \(A_\theta\sqrt n\) points of \(V\). The lines with fewer than
+  \(c_*n/(2A_\theta\sqrt n)\) points of \(V\) carry at most \(c_*n/2\) points in total, so the remaining lines carry at
+  least \(c_*n/2\) points. Hence there are at least \((c_*n/2)/(A_\theta\sqrt n)\) of them, each with at least
+  \(c_*\sqrt n/(2A_\theta)\) points.
+
+  The directions \(1\) and \(\theta\) are not parallel. Undoing the similarity \(\phi\) maps lines to lines.
+  Take \(c_1\le\min_{K,\theta}c_*/(2A_\theta)\).\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Dependence on \(C\)]
+All thresholds in Proposition~\ref{prop:fixed22}, Lemmas~\ref{lem:term}--\ref{lem:diff} and Proposition~\ref{prop:C} are polynomial in \(C\). Hence
+\(T_*(C)\ll\mathrm{poly}(C)\) (recall \(C_{\rm it}=10C\)), and the field degree is \(O\big((\log(2C))^3\big)\). The constant
+\(c_*=1/10\) does not depend on \(C\). Any effectivity of \(c_1(C)\) is inherited from the size thresholds of Part~I, which we do not
+make explicit. The size threshold is much larger:
+\(n_*(C)\ge n_B(C,\delta_0/4)\). To meet the condition \(R=L^{\delta/100}\ge(A_1\cdot2C)^{15}\) of Proposition~\ref{prop:fixed22},
+we choose the size threshold so that \(\log(2n)\ge(2A_1C)^{1500/\delta}\) in the relabelled set. So the choice
+\(c_1\le1/n_*(C)\) makes \(c_1(C)\) very small, although it is still positive.
+\end{remark}
+
+\section{Every point of \texorpdfstring{$P$}{P}: denominators, heights and curves}\label{sec:every-point}
+
+We keep the conventions of \S\ref{sec:notation}: $C\ge1$ is fixed, $P\subset\mathbb C$ has $n$ points, $L=\log(2n)$, and
+$D(P)\le Cn/\sqrt L$. We assume the conclusion of Theorem~\ref{thm:A}: after a direct
+similarity there are a field $K\in\mathcal K_C$ and a set $U\subseteq P\cap\mathcal O_K$ with
+\begin{equation}\label{eq:B-core}
+  |U|\ge c_1 n,\qquad |\sigma x|\le M\,B\quad(x\in U,\ \sigma:K\to\mathbb C),\qquad B=n^{1/d},\ d=[K:\mathbb Q],
+\end{equation}
+where $c_1>0$ and $M\ge1$ depend only on $C$. All implied constants below may depend on
+$C$ and on $K$; since $\mathcal K_C$ is finite they depend on $C$ alone. We write $A\ll B$ or
+$A\lesssim B$ for $A\le c\,B$ with such a constant, and $A\asymp B$ for $A\ll B\ll A$.
+
+\subsection{Coordinates}\label{sub:B-coordinates}
+Complex conjugation $\tau$ maps $K$ to itself and is nontrivial on $K$ because $K\not\subset\mathbb R$.
+Its fixed field is $F=K\cap\mathbb R$, so $[K:F]=2$ and $m:=[F:\mathbb Q]=d/2$. Fix $\omega=\omega_K\in\mathcal O_K\setminus F$, chosen once for each field of the finite list $\mathcal K_C$,
+independently of $P$ and $n$. (This $\omega$ is unrelated to the passing density $\omega$ of Parts~I and~II.)
+Then $K=F\oplus F\omega$, and we write
+\[
+  z=z_1+z_2\,\omega,\qquad \varphi(z)=(z_1,z_2)\in F^2\qquad(z\in K).
+\]
+The $\mathcal O_F$-module $\varphi(\mathcal O_K)$ contains $\mathcal O_F^2$ with finite index $f_0$, so
+$f_0\varphi(\mathcal O_K)\subseteq\mathcal O_F^2$. Replacing $P$ by $f_0P$ (a homothety, which changes neither
+$D(P)$ nor the conclusions up to constants) we may and do assume $\varphi(U)\subseteq\mathcal O_F^2$, with $M$ replaced by $f_0M$.
+
+The relative norm and its polar form are
+\[
+  N(z)=z\,\tau z,\qquad \beta(z,z')=\tfrac12\bigl(z\,\tau z'+z'\,\tau z\bigr)\qquad(z,z'\in K).
+\]
+Both take values in $F$. With $t_0=\omega+\tau\omega\in\mathcal O_F$ and $\nu=\omega\,\tau\omega\in\mathcal O_F$ the Gram matrix
+of $\beta$ in the coordinates $\varphi$ is
+\[
+  G=\begin{pmatrix}1&t_0/2\\ t_0/2&\nu\end{pmatrix},\qquad \det G=\nu-\tfrac{t_0^2}{4}=-\tfrac14(\omega-\tau\omega)^2\neq0 .
+\]
+The matrix $2G$ has entries in $\mathcal O_F$. At the given embedding $K\subset\mathbb C$, conjugation is $\tau$, so
+\begin{equation}\label{eq:B-euclid}
+  |z-z'|^2=N(z-z'),\qquad \operatorname{Re}\bigl(z\,\overline{z'}\bigr)=\beta(z,z')\qquad(z,z'\in K).
+\end{equation}
+
+Let $\rho_1,\dots,\rho_r$ be the embeddings $F\to\mathbb C$ up to complex conjugation, with $\rho_1$ the
+inclusion $F\subset\mathbb R$. Put $e_\rho=1$ if $\rho$ is real and $e_\rho=2$ otherwise, so $\sum_\rho e_\rho=m$.
+For $z\in K$ write $\rho z=(\rho z_1,\rho z_2)\in F_\rho^2$ with $F_\rho\in\{\mathbb R,\mathbb C\}$ and
+$\|\rho z\|=\max(|\rho z_1|,|\rho z_2|)$. Each $\rho$ has two extensions $\sigma,\sigma\tau$ to $K$, and
+$\sigma z=\rho z_1+\rho z_2\,\sigma\omega$. Since $\sigma\omega-\sigma\tau\omega=\sigma(\omega-\tau\omega)\neq0$, solving this
+$2\times2$ system gives
+\begin{equation}\label{eq:B-norms}
+  \|\rho z\|\asymp\max\bigl(|\sigma z|,|\sigma\tau z|\bigr).
+\end{equation}
+In particular~\eqref{eq:B-core} gives $\|\rho x\|\ll B$ for $x\in U$ and every $\rho$.
+
+\begin{definition}[Denominator and height]\label{def:B-dh}
+For $z\in K$ let $\mathfrak d(z)=\{a\in\mathcal O_F:\ a\varphi(z)\in\mathcal O_F^2\}$, an integral ideal of $\mathcal O_F$, and
+$Q(z)=N_{F/\mathbb Q}\mathfrak d(z)$. Put $h_\rho(z)=\max(1,\|\rho z\|/B)$ and
+$H(z)=\prod_\rho h_\rho(z)^{e_\rho}$.
+\end{definition}
+
+\begin{theorem}[Every point]\label{thm:B-points}
+There are $n_1$ and $J$ depending only on $C$ such that for $n\ge n_1$ every $z\in P$ lies in $K$ and
+satisfies $Q(z)H(z)\le J\sqrt L$. Here, and in the rest of this section, $P$ is placed by the similarity of Theorem~\ref{thm:A}
+followed by the homothety of \S\ref{sub:B-coordinates}, and $Q$, $H$ and the coordinates $\varphi$ refer to the fixed $\omega=\omega_K$.
+\end{theorem}
+
+\subsection{Two lattice lemmas}
+For a fractional ideal $\mathfrak a$ of $F$ the covolume of $\mathfrak a$ in $F\otimes\mathbb R=\prod_\rho F_\rho$ is
+$2^{-r_2}|d_F|^{1/2}N\mathfrak a$, where $r_2$ is the number of complex $\rho$.
+
+\begin{lemma}[Counting in a box]\label{lem:B-count}
+There is $c_F$ such that for every fractional ideal $\mathfrak a\supseteq\mathcal O_F$ and all $s_\rho\ge1$,
+\[
+  \#\{\lambda\in\mathfrak a:\ |\rho\lambda|\le s_\rho\ \text{for all }\rho\}\le c_F\,(N\mathfrak a)^{-1}\prod_\rho s_\rho^{e_\rho}.
+\]
+\end{lemma}
+\begin{proof}
+Use the sup-norm $|\lambda|_\infty=\max_\rho|\rho\lambda|$ on $F\otimes\mathbb R\cong\mathbb R^m$, and fix a fundamental domain $\Pi\ni0$
+of $\mathcal O_F$ of sup-diameter $\delta_F$, so every point of $\Pi$ has sup-norm at most $\delta_F$. Since $\mathfrak a\supseteq\mathcal O_F$, the group $\mathfrak a$ is the union of
+$[\mathfrak a:\mathcal O_F]=(N\mathfrak a)^{-1}$ cosets $\lambda_0+\mathcal O_F$. In one coset the translates $\lambda+\Pi$ of the counted
+$\lambda$ are disjoint and lie in the box with radii $s_\rho+\delta_F\le(1+\delta_F)s_\rho$, so comparing volumes bounds their number
+by $(1+\delta_F)^m2^{r_1}(2\pi)^{r_2}|d_F|^{-1/2}\prod_\rho s_\rho^{e_\rho}$, where $r_1$ is the number of real $\rho$. Summing over the cosets gives the claim.
+\end{proof}
+
+\begin{lemma}[Balancing by units]\label{lem:B-units}
+There is $\kappa_F\ge1$ such that for every nonzero $v\in F^2$ some unit $\eta\in\mathcal O_F^\times$ satisfies
+\[
+  \kappa_F^{-1}R(v)\le\|\rho(\eta v)\|\le\kappa_F R(v)\quad\text{for all }\rho,\qquad
+  R(v):=\Bigl(\prod_\rho\|\rho v\|^{e_\rho}\Bigr)^{1/m}.
+\]
+\end{lemma}
+\begin{proof}
+$R(\eta v)=R(v)$ for units since $\prod_\rho|\rho\eta|^{e_\rho}=1$. The vector $(\log(\|\rho v\|/R(v)))_\rho$ lies in the
+hyperplane $\sum_\rho e_\rho x_\rho=0$, and by Dirichlet's theorem the vectors $(\log|\rho\eta|)_\rho$ form a lattice of
+full rank in it. Choose $\eta$ so that $(\log|\rho\eta|+\log(\|\rho v\|/R(v)))_\rho$ lies in a fixed fundamental domain.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B-points}}
+Fix $z\in P$.
+
+\emph{Step 1: many equidistant pairs.} Let $E(z)$ be the number of ordered pairs $(x,y)\in U^2$ with $x\neq y$ and
+$|z-x|=|z-y|$. The distances $|z-x|$, $x\in U$, take at most $D(P)+1$ values (including $0$ when $z\in U$).
+If $m_\ell$ is the number of $x\in U$ at distance $\ell$, then $\sum_\ell m_\ell=|U|$ and by Cauchy--Schwarz
+\begin{equation}\label{eq:B-E-lower}
+  E(z)=\sum_\ell m_\ell(m_\ell-1)\ge\frac{|U|^2}{D(P)+1}-|U|\ge\frac{c_1^2}{2C}\,n\sqrt L\qquad(n\ge n_1),
+\end{equation}
+because $|U|^2/(D(P)+1)\ge c_1^2n^2/(Cn/\sqrt L+1)=(1-o(1))\,c_1^2n\sqrt L/C$ and $|U|\le n=o(n\sqrt L)$.
+
+\emph{Step 2: $z\in K$.} For a direction, that is a real line $\ell$ through $0$, at most $|U|$ of these pairs have
+$y-x\in\ell$: given $x$, the point $y$ is the reflection of $x$ in the line through $z$ perpendicular to $\ell$.
+By~\eqref{eq:B-E-lower}, $E(z)>|U|$ for large $n$, so there are equidistant pairs $(x,y)$, $(x',y')$ whose differences
+$a=y-x$ and $b=y'-x'$ satisfy $a/b\notin\mathbb R$. The condition $|z-x|^2=|z-y|^2$ reads
+$a\bar z+\bar a z=y\bar y-x\bar x$, and similarly for $(x',y')$. The determinant of this system in $(z,\bar z)$ is
+$\bar a b-a\bar b=-2i\operatorname{Im}(a\bar b)\neq0$, and all coefficients lie in $K$ because $K$ is conjugation-stable.
+Hence $z\in K$.
+
+\emph{Step 3: one direction.} Write $\varphi$ also for differences. Every nonzero $v\in\mathcal O_F^2$ spans an $F$-line $Fv$.
+Fix integral representatives $\mathfrak b_1,\dots,\mathfrak b_h$ of the ideal classes of $F$. For each $F$-line $\Lambda\subset F^2$ choose
+$v_\Lambda\in\Lambda\cap\mathcal O_F^2$ whose coordinate ideal $\mathfrak c(v_\Lambda)=v_{\Lambda,1}\mathcal O_F+v_{\Lambda,2}\mathcal O_F$ is one of the
+$\mathfrak b_i$; this is possible and determines $v_\Lambda$ up to a unit. By Lemma~\ref{lem:B-units} we choose the unit so that
+$\|\rho v_\Lambda\|\asymp R_\Lambda:=R(v_\Lambda)$ for all $\rho$. Since some coordinate of $v_\Lambda$ is a nonzero element of $\mathcal O_F$,
+$R_\Lambda\gg1$.
+
+Let $(x,y)$ be an equidistant pair with $\varphi(y-x)\in\Lambda$. Then $\varphi(y-x)=\lambda v_\Lambda$ with
+$\lambda\in\mathfrak c(v_\Lambda)^{-1}\supseteq\mathcal O_F$, and $\|\rho(y-x)\|\ll B$ gives $|\rho\lambda|\ll B/R_\Lambda$. As
+$|N_{F/\mathbb Q}\lambda|\ge N\mathfrak c(v_\Lambda)^{-1}\gg1$, also $R_\Lambda\ll B$. By Lemma~\ref{lem:B-count} with
+$s_\rho=\max(1,c\,B/R_\Lambda)\ll B/R_\Lambda$ there are $\ll(B/R_\Lambda)^m$ choices of $\lambda$.
+
+Fix $\lambda$. Expanding $N(z-y)=N(z-x-\lambda v_\Lambda)$ with~\eqref{eq:B-euclid} gives
+\begin{equation}\label{eq:B-bisector}
+  2\beta(z-x,v_\Lambda)=\lambda N(v_\Lambda),\qquad\text{equivalently}\qquad 2\beta(z,v_\Lambda)=\beta(x+y,v_\Lambda).
+\end{equation}
+The first form says that $\varphi(x)$ lies on the affine $F$-line $\{\xi:\ \xi^{\mathsf T}Gv_\Lambda=\beta(z,v_\Lambda)-\lambda N(v_\Lambda)/2\}$.
+Put $w=2Gv_\Lambda\in\mathcal O_F^2$ and $u=(-w_2,w_1)$. Since $2G$ is integral and invertible, $\mathfrak c(w)$ lies between
+$\det(2G)\mathfrak c(v_\Lambda)$ and $\mathfrak c(v_\Lambda)$, so $N\mathfrak c(u)\asymp1$, and $\|\rho u\|\asymp\|\rho v_\Lambda\|\asymp R_\Lambda$. Two points of
+$\varphi(U)$ on this line differ by an element of $Fu\cap\mathcal O_F^2=\mathfrak c(u)^{-1}u$ of size $\ll B$ at every $\rho$, so
+Lemma~\ref{lem:B-count} bounds the number of such $x$ by $\ll(B/R_\Lambda)^m$. Since $y=x+\lambda v_\Lambda$, we conclude
+\begin{equation}\label{eq:B-per-line}
+  \#\{(x,y):\ \text{equidistant},\ \varphi(y-x)\in\Lambda\}\ll(B/R_\Lambda)^{2m}=n\,R_\Lambda^{-2m}.
+\end{equation}
+
+\emph{Step 4: admissible lines.} Call $\Lambda$ admissible if some equidistant pair has $\varphi(y-x)\in\Lambda$. By the second form
+of~\eqref{eq:B-bisector}, with $\varphi(x+y)\in\mathcal O_F^2$ and $2G$ integral,
+\begin{equation}\label{eq:B-adm}
+  4\beta(z,v_\Lambda)\in\mathcal O_F,\qquad |\rho\,\beta(z,v_\Lambda)|\ll B R_\Lambda\quad\text{for all }\rho .
+\end{equation}
+
+\emph{(a) Finite places.} Let $\Lambda\neq\Lambda'$ be admissible, with representatives $v=v_\Lambda$, $v'=v_{\Lambda'}$. The two linear
+forms $\xi\mapsto\xi^{\mathsf T}Gv$ and $\xi\mapsto\xi^{\mathsf T}Gv'$ have matrix $A=(v\ v')^{\mathsf T}G$ with
+$\det A=\det(v,v')\det G\neq0$. By Cramer's rule $\varphi(z)=\operatorname{adj}(A)\,(\beta(z,v),\beta(z,v'))^{\mathsf T}/\det A$. The matrix
+$2\operatorname{adj}(A)$ is integral and $4\det G=4\nu-t_0^2=:\Delta\in\mathcal O_F\setminus\{0\}$, so by~\eqref{eq:B-adm}
+$g\det(v,v')\,\varphi(z)\in\mathcal O_F^2$ with the fixed element $g=8\det G=2\Delta$. Hence $g\det(v,v')\in\mathfrak d(z)$ and
+\begin{equation}\label{eq:B-finite}
+  |N_{F/\mathbb Q}\det(v,v')|\gg Q(z).
+\end{equation}
+
+\emph{(b) Infinite places.} For each $\rho$ put $g_\rho=(\rho G)(\rho z)\in F_\rho^2$, so $\|g_\rho\|\asymp\|\rho z\|$ and
+$\rho\beta(z,v)=g_\rho^{\mathsf T}\rho v$. Let $k_\rho=(-g_{\rho,2},g_{\rho,1})$. For nonzero $a,b\in F_\rho^2$ let
+$\delta_\rho(a,b)=|\det(a,b)|/(|a||b|)$ be the chordal distance of $[a],[b]$ in $\mathbb P^1(F_\rho)$ (Euclidean norms). Then
+$|g_\rho^{\mathsf T}\rho v|=|\det(k_\rho,\rho v)|$, and~\eqref{eq:B-adm} gives
+\begin{equation}\label{eq:B-strip}
+  \delta_\rho(k_\rho,\rho v_\Lambda)\ll\frac{BR_\Lambda}{\|\rho z\|R_\Lambda}\ll h_\rho(z)^{-1}\qquad\text{whenever }h_\rho(z)>1 .
+\end{equation}
+Let $c\ge1$ be the implied constant in~\eqref{eq:B-strip}. So every admissible $\Lambda$ lies in the product
+$\mathcal S=\prod_\rho S_\rho$, where $S_\rho=\mathbb P^1(F_\rho)$ if $h_\rho(z)\le c$ (in particular if $\|\rho z\|<B$, which includes
+$\rho z=0$), and otherwise $S_\rho\subseteq\mathbb P^1(F_\rho)$ is the ball of chordal radius $r_\rho=c/h_\rho(z)$ about $[k_\rho]$
+(here $k_\rho\neq0$). Put $r_\rho=1$ in the first case. These sets do not depend on $\Lambda$, and $r_\rho=\min(1,c/h_\rho(z))$.
+
+\emph{(c) Packing.} Fix a dyadic $R\ge1$ and let $\mathcal A_R$ be the admissible $\Lambda$ with $R\le R_\Lambda<2R$. For distinct
+$\Lambda,\Lambda'\in\mathcal A_R$, \eqref{eq:B-finite} and $\|\rho v\|\asymp R$ give
+\[
+  \prod_\rho\delta_\rho(\rho v_\Lambda,\rho v_{\Lambda'})^{e_\rho}\ge c'\,\frac{|N_{F/\mathbb Q}\det(v_\Lambda,v_{\Lambda'})|}{R^{2m}}\ge\eta_0:=c''\,\frac{Q(z)}{R^{2m}}
+\]
+with constants $c',c''>0$ depending only on $C$. Indeed, for nonzero $a,b$ we have
+$|\rho\det(a,b)|=\delta_\rho(\rho a,\rho b)\,|\rho a|\,|\rho b|$, and $\prod_\rho(|\rho v_\Lambda|\,|\rho v_{\Lambda'}|)^{e_\rho}\ll R^{2m}$.
+If $2^m\prod_\rho r_\rho^{e_\rho}<\eta_0$ then $|\mathcal A_R|\le1$, because two points of $\mathcal S$ are within $2r_\rho$ at every $\rho$.
+Otherwise choose $t\in(0,1]$ with $2^m t^m\prod_\rho r_\rho^{e_\rho}=\eta_0/2$ and cover each $S_\rho$ by $O(t^{-e_\rho})$ balls of
+radius $tr_\rho$. This is possible because the chordal metric on $\mathbb P^1(\mathbb R)$, respectively $\mathbb P^1(\mathbb C)$, is up to a
+constant factor the chord metric of a round circle, respectively a round $2$-sphere, so a maximal $tr_\rho$-separated subset of $S_\rho$
+has $O(t^{-e_\rho})$ elements by comparing areas. Each product cell contains at most one element of $\mathcal A_R$, since two elements
+in one cell would have $\prod_\rho\delta_\rho^{e_\rho}\le2^mt^m\prod_\rho r_\rho^{e_\rho}=\eta_0/2$. Since $\prod_\rho r_\rho^{e_\rho}\ll H(z)^{-1}$, in both cases
+\begin{equation}\label{eq:B-count-lines}
+  |\mathcal A_R|\ll1+\frac{R^{2m}}{H(z)Q(z)} .
+\end{equation}
+
+\emph{Step 5: conclusion.} Every equidistant pair lies in some admissible $\Lambda$, and $1\ll R_\Lambda\ll B$. By~\eqref{eq:B-per-line}
+and~\eqref{eq:B-count-lines}, summing over $O(\log B)\le O(L)$ dyadic values of $R$,
+\[
+  E(z)\ll\sum_{R}\Bigl(1+\frac{R^{2m}}{H(z)Q(z)}\Bigr)\frac{n}{R^{2m}}\ll n+\frac{nL}{H(z)Q(z)} .
+\]
+Together with~\eqref{eq:B-E-lower} this gives $H(z)Q(z)\le J\sqrt L$ for $n\ge n_1$. \qed
+
+\subsection{The sharp logarithmic exponent for individual points}
+
+\begin{theorem}\label{thm:sharp-product}
+Under the hypotheses of Theorem~\ref{thm:B-points}, with $\omega=\omega_K$
+chosen once per field independently of $P$ and $n$, uniformly in $z\in P$,
+\[
+ Q(z)H(z)\le L^{\log 2-1/2}\exp\bigl(O_C(\sqrt W)\bigr).
+\]
+The power $\log 2-1/2$ is sharp as a general exponent, already for $\mathbb Q(i)$.
+\end{theorem}
+\begin{proof}
+Fix $z$ and abbreviate $Q=Q(z)$ and $H=H(z)$. We use $QH\ll\sqrt L$ from
+Theorem~\ref{thm:B-points}. Write $\Delta=4\det G=-(\omega-\tau\omega)^2$ and
+\[
+ J_0=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad R_G=J_0(2G).
+\]
+Since $GJ_0G$ is skew-symmetric and $J_0^{\mathsf T}GJ_0=(\det G)G^{-1}$,
+we have $\beta(R_Gv,v)=0$, $N(R_Gv)=\Delta N(v)$ and $\det R_G=\Delta$.
+For an admissible line use the balanced vector $v=v_\Lambda$ of Step~3 above.
+As $R_Gv$ spans the $\beta$-orthogonal complement of $v$, each pair with difference
+in that direction gives by~\eqref{eq:B-bisector} unique $\lambda,\mu\in F$ with
+\[
+ y-x=\lambda v,\qquad x+y-2z=\mu R_Gv,\qquad
+ 4N(x-z)=N(v)(\lambda^2+\Delta\mu^2).
+\]
+For fixed $v$, both $\lambda$ and $\mu$ range over translates of fixed bounded-denominator
+modules. More precisely, for a fixed positive integer $a_0$ we have
+$a_0\lambda,a_0Q\mu\in\mathcal O_F$, and $a_0(\mu-\mu_0)\in\mathcal O_F$ for any one solution $\mu_0$.
+Indeed $\mathfrak c(v)$ is in a fixed list and $\mathfrak c(R_Gv)\supseteq\Delta\mathfrak c(v)$,
+so $a_0$ may be chosen in every $\Delta\mathfrak c(v)$. We used $Q\varphi(z)\in\mathcal O_F^2$.
+For $R\le R_\Lambda<2R$, put $S=B/R$. For every $\rho$ we have
+$|\rho\lambda|,|\rho(\mu-\mu_0)|\ll S$ by taking differences and using
+$\|\rho v\|,\|\rho R_Gv\|\asymp R$.
+
+\emph{Primes and a typical first endpoint.}
+Use the split primes $\mathfrak p$ of $F$ in $K$ away from $2a_0Q\Delta$, and write
+$q=N_{F/\mathbb Q}\mathfrak p$. For $1<X\le B$ set
+\[
+ Y_X=X^{1/(2000dW)},\qquad
+ \mathcal P_X=\{\mathfrak p\ \text{as above}:q\le Y_X\}.
+\]
+For elements $s\in F$ integral at these primes write $\nu_X(s)$ for the number of primes in
+$\mathcal P_X$ where $s$ reduces to zero. We use the split-prime estimate
+$\sum_{q\le y,\ \mathfrak p\ {\rm split}}1/q=\frac12\log\log y+O_K(1)$ for $y\ge 2$,
+which follows from Mertens' theorem in $K$~\cite[Theorem~1 (B1)]{garcialee}
+by separating inert and ramified primes
+(each split prime contributes twice and the inert contribution is bounded).
+Deleting primes dividing any nonzero integral ideal of norm $\le n^{O(1)}$ costs at most
+$O_K(1+\log W)$ in this sum. Indeed the primes of norm $\le L^2$ cost this much by Mertens
+in $F$~\cite[Theorem~1 (B1)]{garcialee} (classical Mertens for $F=\mathbb Q$),
+and only $O(L)$ further primes can divide the ideal.
+This bound applies separately to the primes dividing $2a_0Q\Delta$ and to the
+additional primes dividing $N(v)$ omitted in the second sieve below.
+
+For $x$ in a full integral coordinate box containing $\varphi(U)$, the event
+$\mathfrak p\mid N(x-z)$ has residue density
+$u_{\mathfrak p}=2/q-1/q^2$. Indeed the norm form factors into two independent linear forms
+modulo $\mathfrak p$, since $-\Delta$ is a nonzero square there. Here the box is a cube of
+integer coefficients in an integral basis of $\mathcal O_F^2$, of side $\asymp B$.
+For any one or two primes of $\mathcal P_B$ the probabilities differ from the corresponding
+density or product of densities by $O(Y_B^2/B)$, by tiling the cube by residue cubes of side
+$q$ or $qq'$ and using the Chinese remainder theorem. Hence the mean of $\nu_B(N(x-z))$
+is at most $W+O(1)$ and the variance is $O(W)$, since the aggregate error is $O(Y_B^4/B)$.
+As $U$ occupies a positive fraction of the cube, Chebyshev's inequality supplies $U'\subseteq U$
+with $|U'|\ge |U|/2$ and
+\[
+ \nu_B(N(x-z))\le W+O_C(\sqrt W)\qquad(x\in U').
+\]
+The argument of Step~1 applied to $U'$ gives $\gg n\sqrt L$ ordered equidistant pairs from $U'$.
+
+\emph{A short sieve.}
+We specify the counting estimate used twice below. Take $L^4\le X\le B$, and let the ambient
+points be a coset of an additive subgroup of $\mathcal O_F^2$ containing $b\mathcal O_F^2$,
+where $b=1$ or $Q$. Thus $b$ is coprime to every marking prime, since $\mathcal P_X$
+excludes the prime divisors of $Q$. Use a real parallelepiped in the embedding space of dimension $d=2m$,
+of volume $V$, obtained from the unit cube by an affine map whose linear part has least
+singular value $\gg X/\sqrt L$. Write $A$ for $V$ divided by the covolume of the subgroup.
+For every prime of $\mathcal P_X$, possibly omitting primes dividing one further ideal of norm
+$\le n^{O(1)}$, mark any $2q-1$ residue pairs modulo $\mathfrak p$. If $r$ is the number of
+marks at a point, then
+\begin{equation}\label{eq:short-weight}
+ \sum_{\rm points}2^{-r}\ll A\, W^{O(1)}(\log X)^{-1/2}.
+\end{equation}
+
+To prove this, retain each marking prime independently with probability $1/2$ and count points
+with no retained mark. Bonferroni's upper bound at the even order $k=2\lceil10W\rceil\le20W+2$
+after expectation bounds the sum by the alternating sum over subsets $I$ of at most $k$ primes
+of $(-1/2)^{|I|}$ times the count marked at all primes of $I$.
+Put $N_I=\prod_{\mathfrak p\in I}q\le Y_X^k\le X^{1/(50d)}$ for large $n$.
+Each half-open fundamental cell of $bN_I\mathcal O_F^2$ has exactly the fraction
+$\prod_{\mathfrak p\in I}u_{\mathfrak p}$ of its ambient points marked at all these primes.
+Indeed the subgroup contains $b\mathcal O_F^2$ with $b$ invertible at these primes,
+so reduction onto the product of residue spaces is surjective with equal fibres
+modulo $bN_I\mathcal O_F^2$, since $N_I\mathcal O_F\subseteq\prod_{\mathfrak p\in I}\mathfrak p$.
+The cells have diameter $O_F(bN_I)$, so those meeting the boundary have total volume
+$O(V bN_I\sqrt L/X)$, by pulling back to the unit cube. Since $b\le Q\ll\sqrt L$
+and $N_I\le X^{1/50}$, bounding each such cell by its full marked count gives
+\[
+ A\Bigl(\prod_{\mathfrak p\in I} u_{\mathfrak p}\Bigr)\bigl(1+O(L X^{-49/50})\bigr)
+\]
+for the count. Put $s=\sum u_{\mathfrak p}/2$ over the marking primes. We have
+$s\le W/2+O(1)$ and $s\ge\frac12\log\log X-O(1+\log W)$ from the split-prime estimate.
+The latter error includes the primes dividing $2a_0Q\Delta$ and any additional
+omissions allowed above. The lower bound is trivial if $Y_X<2$.
+The total relative error against $A$ is $O(L X^{-49/50}e^s)=O(L^{-1})$.
+The truncated main sum differs from $\prod(1-u_{\mathfrak p}/2)\le e^{-s}$ by at most
+$\sum_{j>k}s^j/j!\ll L^{-2}$. This proves~\eqref{eq:short-weight}.
+
+\emph{Counting pairs with the weight.}
+Restrict first to dyadic $R$ with $R,S\ge L^4$. For the possible $v$ use the lattice
+\[
+ \{v\in\mathcal O_F^2:4\beta(z,v)\in\mathcal O_F\}.
+\]
+It contains $Q\mathcal O_F^2$ and has index $\gg Q$. In fact the image of
+$v\mapsto4\beta(z,v)\bmod\mathcal O_F$ is a finite $\mathcal O_F$-submodule of
+$F/\mathcal O_F$, hence of the form $\mathfrak b^{-1}/\mathcal O_F$ of size
+$N\mathfrak b$, with annihilator $\mathfrak b$. For $u\in\mathfrak b$, $4uG\varphi(z)$
+is integral, hence $2\Delta u\in\mathfrak d(z)$ by the adjugate of $2G$. Thus
+$N\mathfrak b\gg Q$.
+At each place $\|\rho v\|\ll R$ and $|\rho\beta(z,v)|\ll BR$ by~\eqref{eq:B-adm}.
+Rotate coordinates unitarily (orthogonally at real places) to align one coordinate with the
+linear functional $\rho\beta(z,\cdot)$ when nonzero. The region lies in a box with sides of
+order $R$ and $R/h_\rho(z)$, repeated twice at complex places. Thus $V\ll R^d/H$.
+By Theorem~\ref{thm:B-points}, $\max_\rho h_\rho(z)\le H\le QH\ll\sqrt L$,
+so the shortest side is $\gg R/\sqrt L$. Apply~\eqref{eq:short-weight} with $X=R$, $b=Q$,
+marking $N(v)=0$ modulo each prime. This gives
+\[
+ \sum_v 2^{-\nu_R(N(v))}\ll \frac{R^d W^{O(1)}}{QH\sqrt{\log R}} .
+\]
+
+For fixed $v$ enclose the integral variables $(a_0\lambda,a_0(\mu-\mu_0))$ in a cube of side $\asymp S$.
+Mark $\lambda^2+\Delta\mu^2=0$ modulo the primes in $\mathcal P_S$ outside those dividing
+$N(v)$. The excluded ideal $(N(v))$ has absolute norm $\ll R^d$ and is nonzero.
+These marks again have density $u_{\mathfrak p}$ by the split condition and the invertibility
+of $a_0$ at those primes. Their number $r'$ satisfies
+$\nu_B(N(x-z))\ge\nu_R(N(v))+r'$ by the displayed factorization.
+Each choice of the variables determines at most one pair. Using~\eqref{eq:short-weight}
+with $X=S$, $b=1$, we conclude that
+\[
+ \sum_{\text{pairs at scale }R}2^{-\nu_B(N(x-z))}
+ \ll \frac{n W^{O(1)}}{QH\sqrt{\log R\,\log(B/R)}} .
+\]
+The sum of $1/\sqrt{\log R\,\log(B/R)}$ over these dyadic scales is bounded, by splitting
+at $\sqrt B$ and summing inverse square roots. The other $O(W)$ scales contribute
+$O(nW)$ pairs even without weights, by~\eqref{eq:B-per-line} and~\eqref{eq:B-count-lines}.
+Consequently the pairs in $U'$ give
+\[
+ n\sqrt L\ll nW+2^{W+O_C(\sqrt W)}\frac{n W^{O(1)}}{QH},
+\]
+which proves the upper bound.
+
+For sharpness, Example~\ref{ex:outlier} applies to every similarity placing a fixed
+positive proportion in a bounded integral box. It forces $K=\mathbb Q(i)$.
+With $\omega=i$, $Q$ is the least positive integer clearing both coordinates, and
+$H(z)\asymp\max(1,|z|/\sqrt n)$. For any fixed $\alpha,\beta>0$ with
+$\alpha+\beta<\log 2-1/2$, the example gives points in these coordinates with
+$Q(z)\gg L^\beta$ and $H(z)\gg L^\alpha$ simultaneously. Taking the sum of the
+exponents arbitrarily close to $\log 2-1/2$ proves the claim.
+\end{proof}
+
+\subsection{Sharp covers by parallel lines and points on curves}
+
+\begin{theorem}[Coordinate projections]\label{thm:projections}
+Use the coordinates of \S\ref{sub:B-coordinates}, with $\omega=\omega_K$ chosen once per field,
+independently of $P$ and $n$. For sufficiently large $n$, each of the two coordinates of points
+of $P$ takes $O_C(\sqrt n)$ distinct values. More precisely, for each such projection $\pi$
+and all $X\ge X_0(C)$,
+\begin{equation}\label{eq:cover-tail}
+ \bigl|\pi(\{z\in P:X\le Q(z)H(z)<2X\})\bigr|\le\sqrt n/X^2 .
+\end{equation}
+\end{theorem}
+
+Here is the idea. For a point $z$ with $Q(z)H(z)$ large, many equal distances to the core
+require many different ways of distributing prime factors between conjugate primes.
+We restrict the distribution at intermediate primes by avoiding one of the two sides.
+If many such $z$ have distinct first coordinates, we can make the choice separately for
+each $z$ so that enough core points survive on average. The large height or denominator
+then makes the surviving distances have bounded multiplicity at a fixed $z$.
+
+\begin{proof}
+Fix either coordinate, denoted by $\pi$. It suffices to prove~\eqref{eq:cover-tail}
+and sum it over $X=2^j X_0(C)$ for $j\ge0$.
+For bounded $Q(z)H(z)$ there are only $O(\sqrt n)$ coordinate values, with the constant
+depending also on the bound. Indeed $Q(z)\pi(z)\in\mathcal O_F$ has all conjugates $O(B)$,
+so use Lemma~\ref{lem:B-count} for each of the boundedly many possible integers $Q(z)$.
+
+If no such thresholds for $n$ and $X$ exist, for each integer $j\ge1$ choose a
+counterexample to~\eqref{eq:cover-tail} with $n\ge\max(j,n_1)$ and $X\ge j$.
+Pass to a subsequence with the same field, using the finite list in Theorem~\ref{thm:A}.
+Then $X\to\infty$ and $X\le J\sqrt L$ by Theorem~\ref{thm:B-points}.
+Keep one pin for each of the more than $\sqrt n/X^2$ distinct projected values
+and then the most frequent integer $Q_0<2X$ among their denominators $Q(z)$.
+This gives sets $Z\subset P$ such that
+\[
+ X\le Q(z)H(z)<2X,\qquad Q(z)=Q_0\quad(z\in Z),\qquad
+ \pi|_Z\ \text{injective},\qquad |Z|\ge\sqrt n/X^4 .
+\]
+
+\emph{Step 1. Choose one side for each pin.}
+We specify the order of the choices. With the core data
+$\mathcal D_0=(K,\omega,c_1,M)$ fixed, take a cube $\mathcal A$ of integral coefficients
+in $\mathcal O_K$ of side $\asymp B$ containing $U$, and write $A=|\mathcal A|\asymp n$.
+Fix $\kappa=1/(4d)$. Choose the tolerance $\epsilon$ in Step~2 and the slab width $r$ in
+Step~3 small in terms of the core data, then $\delta>0$ small enough for Step~3.
+Choose the moment order $k$ below and the truncation parameter $M_0$ in Step~2,
+then take $\eta>0$ small enough for both steps.
+Use split prime ideals $\mathfrak p$ of $F$ with
+\[
+ X^\delta<q:=N\mathfrak p\le n^\eta,\qquad \mathfrak p\nmid Q_0(\omega-\tau\omega)^2 .
+\]
+We write $\mathfrak P,\overline{\mathfrak P}$ for the two primes of $K$ above $\mathfrak p$.
+Since $\mathfrak p\nmid Q_0$, both coordinates of $z\in Z$ are integral at $\mathfrak p$.
+The two residues of $z$ determine its class modulo $\mathfrak p\mathcal O_K$.
+In the common residue field the two equations for its coordinates have rows
+$(1,\omega)$ and $(1,\tau\omega)$ reduced modulo $\mathfrak P$.
+The determinant $\tau\omega-\omega$ is nonzero modulo $\mathfrak P$
+since $\mathfrak p\nmid(\omega-\tau\omega)^2$,
+so these residues determine $Q_0\pi(z)\bmod\mathfrak p$.
+The finitely many primes dividing $(\omega-\tau\omega)^2$ are below the cutoff for large $X$.
+
+For each $z$ and $\mathfrak p$ choose the side on which the residue of $z$ is
+less frequent in $Z$, breaking ties arbitrarily. Denote its frequency (a proportion)
+by $m_{\mathfrak p}(z)$. For independent uniform $z,z'\in Z$ let $I_{\mathfrak p}(z,z')$
+be the indicator that the chosen sides and residues coincide. We claim
+\begin{equation}\label{eq:cover-overlap}
+ \mathbb E_{z,z'}\exp\Bigl(2\sum_{\mathfrak p} I_{\mathfrak p}(z,z')/q\Bigr)=1+o(1).
+\end{equation}
+
+In a block $Y<q\le Y^2$ write $S_Y=\sum I_{\mathfrak p}/q$.
+Its expectation is at most $\sum \mathbb E_z m_{\mathfrak p}(z)/q$.
+Here $\sum 1/q\ll1$ in the block by Mertens' theorem for $F$
+\cite[Theorem~1 (B1)]{garcialee} (classical Mertens for $F=\mathbb Q$). Since we chose the
+less frequent side, $m_{\mathfrak p}(z)>q^{-1/4}$ forces \emph{both} residues of $z$
+to have frequency greater than $q^{-1/4}$. Each side has at most $q^{1/4}$ such
+residues. Project all pairs of such residues by the preceding linear map to
+obtain a set $E_{\mathfrak p}$ of at most $q^{1/2}$ possible values of
+$Q_0\pi(z)\bmod\mathfrak p$. This set depends only on $Z$ and $\mathfrak p$
+for the fixed projection. Let $b_{\mathfrak p}(z)$ indicate membership in $E_{\mathfrak p}$.
+
+For any $j\le k$ distinct primes used here, with $k$ fixed and $\eta k<1/(2d)$, we have
+\[
+ \mathbb E_z\prod_{i=1}^j b_{\mathfrak p_i}(z)
+   \ll X^{2m+4}\prod_{i=1}^j q_i^{-1/2}.
+\]
+In fact $Q_0\pi(z)$ ranges injectively in an integral coefficient cube of side $O(BX^2)$
+in $\mathcal O_F$. Tile a containing cube by residue cubes of side $\prod_i q_i\le B$,
+enlarging by at most one such side at each end. The Chinese remainder theorem gives the
+stated fraction $\prod_i q_i^{-1/2}$ as an upper bound in each cube, and the number
+of points in the enlarged cube is $O(\sqrt n X^{2m})$.
+Consequently
+\[
+ \mathbb E_z\Bigl(\sum_{Y<q\le Y^2} b_{\mathfrak p}(z)/q\Bigr)^k
+       \ll_k X^{2m+4}Y^{-k/2}.
+\]
+Indeed terms with $j$ distinct primes save $Y^{-j/2}$ from the preceding estimate and
+$Y^{-(k-j)}$ from repeated reciprocal factors. Choose $k>4(2m+4)/\delta$.
+For $Y\ge X^\delta$ the $k$-th root is $O_k(Y^{-1/4})$.
+Since $m_{\mathfrak p}(z)\le q^{-1/4}+b_{\mathfrak p}(z)$,
+this proves $\mathbb E S_Y\ll_k Y^{-1/4}$.
+Since $S_Y\ll1$, telescope the exponential over successive blocks $Y_j=X^{\delta 2^j}$.
+The expected increment from block $j$ is at most $\exp(O(j+1))\mathbb E S_{Y_j}$.
+Their sum tends to zero, proving~\eqref{eq:cover-overlap}.
+
+\emph{Step 2. Count survivors in the full lattice.}
+Call $x\in\mathcal O_K$ a survivor at $z$ if it avoids the chosen residue at every
+tested prime. Put $\Omega=\prod_{\mathfrak p}(1-1/q)$. Then
+\begin{equation}\label{eq:cover-density}
+ \Omega\gg\sqrt{\log X/L}.
+\end{equation}
+Indeed each split prime gives two primes of $K$ of the same norm, so Mertens' theorem in
+$K$~\cite[Theorem~1 (B1)]{garcialee} bounds the sum of $1/q$ over the list by
+$\frac12\log(\eta\log n/(\delta\log X))+O_K(1)$.
+The ratio $|U|/A$ has a positive lower bound depending only on $\mathcal D_0$.
+
+We record the elementary sieve estimate we need. For one or two fixed pins,
+let $\Omega_*$ be the product of the local proportions surviving their combined exclusions.
+The number of points surviving in $\mathcal A$ lies between
+$(1-\epsilon)A\Omega_*$ and $(1+\epsilon)A\Omega_*$ if $\eta$ is sufficiently small.
+The same estimate holds in any translate of a fixed full-dimensional parallelepiped
+dilated by $B$, with $A$ replaced by its volume in integral-basis coordinates.
+One may also impose a single residue class modulo an ideal of norm $X^{O(1)}$
+supported away from the tested primes, dividing the main term by its norm.
+
+For completeness, use the block inclusion--exclusion of \cite[\S26.3]{price}.
+The block $2^{-j-1}\eta\log n<\log q\le2^{-j}\eta\log n$ has sum of local excluded
+proportions bounded by a constant $C_K$, since each is at most $2/q$.
+In this block let $U_j$ be the alternating inclusion--exclusion sum through order
+$k_j=2(M_0+j)$, and $E_j$ the unsigned sum of order $k_j+1$, for an integer $M_0$.
+The actual indicator lies between
+$\prod U_j-\sum E_j\prod_{\ell\ne j}U_\ell$ and $\prod U_j$, by Bonferroni and $U_j\ge0$.
+Under independent uniform local residues, every block survival probability is bounded
+below by a positive constant and $\mathbb E E_j\le C_K^{k_j+1}/(k_j+1)!$.
+Taking $M_0$ sufficiently large thus gives both means within relative error $\epsilon/2$
+of $\Omega_*$. Every monomial uses primes with product of norms at most
+$n^{\eta\sum_{j\ge0}(k_j+1)2^{-j}}=n^{\eta(4M_0+6)}\le n^{1/(4d)}$
+by our choice of $\eta$.
+Tile by integral coefficient cubes with this monomial's product of norms as side,
+multiplied by the extra ideal norm if imposed. Each complete cube gives the exact
+local density by the Chinese remainder theorem, since the rational integer $q$
+annihilates the residue fields on both sides. Even with the extra residue class,
+the boundary cubes occupy a fraction
+\[
+ O(n^{1/(4d)}X^{O(1)}/B)=O(n^{-3/(4d)}X^{O(1)})=O(n^{-1/(2d)})
+\]
+of the volume, uniformly in translations, since $X\le J\sqrt L$.
+Bounding each by its full count thus gives this same relative error per monomial,
+including the extra congruence if imposed. The sum of unsigned local means is at most
+$O((1+\log\log n)\prod_{\mathfrak p}(1+2/q))$, a power of $L$, and
+$\Omega_*^{-1}$ is at most a power of $L$ as well. This proves the estimate.
+
+Let $f(x)$ be the fraction of pins at which $x$ survives. In $\mathcal A$ its mean is
+at least $(1-\epsilon)\Omega$. For two pins the local survival factor is at most
+$(1-1/q)^2$ unless their chosen side and residue coincide, when it is $1-1/q$.
+Since $-\log(1-1/q)\le2/q$, the two-pin product is at most
+$\Omega^2\exp(2\sum_{\mathfrak p}I_{\mathfrak p}/q)$.
+By~\eqref{eq:cover-overlap} the mean square of $f$ is at most
+$(1+\epsilon)(1+o(1))\Omega^2$. Hence
+\[
+ \sum_{x\in\mathcal A}(f(x)-\Omega)^2\le(3\epsilon+o(1))A\Omega^2 .
+\]
+By Cauchy--Schwarz, choosing $\epsilon$ small, $\sum_{x\in U}f(x)\ge|U|\Omega/2$.
+
+\emph{Step 3. Discard two exceptional sets.}
+At each pin $z$ we may discard from the survivors all $x$ failing
+\begin{equation}\label{eq:cover-arch}
+ |\sigma(x-z)|\asymp \max(B,|\sigma z|)\qquad\text{for every embedding }\sigma
+\end{equation}
+at a cost of at most $|U|\Omega/8$, with sufficiently generous fixed constants.
+Indeed for $|\sigma z|$ larger than twice the bound for $|\sigma x|$ this is automatic.
+Otherwise $|\sigma(x-z)|<rB$ restricts $x$ to a slab in $\mathcal A$ enclosed by a
+translated parallelepiped of volume $O(rn)$. Apply Step~2 for small fixed $r>0$.
+In particular we now have $x\ne z$.
+
+Each split prime of $F$ outside the test list satisfies
+$q\le X^\delta$, $\mathfrak p\mid Q_0$, or $q>n^\eta$.
+For the first two categories let $\mathcal D$ consist of both primes of $K$ above them.
+We may also discard those survivors for which
+\begin{equation}\label{eq:cover-small}
+ \sum_{\mathfrak P\in\mathcal D}
+     \max(0,v_{\mathfrak P}(x-z))\log N\mathfrak P > \kappa\log X
+\end{equation}
+at a cost of at most $|U|\Omega/8$, by choosing $\delta$ small enough.
+To see this, truncate each positive valuation at $\lceil\kappa\log X/\log N\mathfrak P\rceil$.
+Exceeding the threshold before truncation implies reaching it after truncation.
+Each exceptional survivor thus contributes at least $\kappa\log X$ to the truncated sum.
+By Markov's inequality the exceptional count is at most the truncated sum over all
+survivors divided by $\kappa\log X$.
+Each condition $v_{\mathfrak P}(x-z)\ge e$ up to the cutoff is impossible or a single
+residue class modulo $\mathfrak P^e$ of norm $X^{O(1)}$. Step~2 and summation over $e\ge1$
+bound the truncated sum over survivors by
+\[
+ \ll A\Omega\sum_{\mathfrak P\in\mathcal D}\frac{\log N\mathfrak P}{N\mathfrak P-1}
+ \ll A\Omega\bigl(\delta\log X+1+O_\delta(X^{-\delta}\log X)\bigr).
+\]
+Here the small-prime estimate follows from the elementary Chebyshev bound by
+partial summation, and the sum of $\log N\mathfrak P$ above divisors of $Q_0$ is
+$O(\log X)$. All constants in the coefficient of $\delta\log X$ are independent of
+$\delta,\eta$. This justifies the choice of $\delta$ before $k$ and $\eta$.
+
+\emph{Step 4. Bounded multiplicity at one pin.}
+Some $z$ now has at least $|U|\Omega/4$ remaining survivors in $U$.
+At fixed length $|x-z|$ the element $(x-z)\tau(x-z)$ is fixed. Thus the valuation of
+$x-z$ is fixed at primes stable under $\tau$, and the sum of the two valuations is fixed
+at every split pair. At a tested pair the chosen valuation is zero, so both are fixed.
+There are only $O_\eta(1)$ possible allocations at the split pairs of norm $>n^\eta$.
+Indeed $Q_0(x-z)$ is integral of absolute norm at most $n^{O(1)}$
+by~\eqref{eq:B-norms} and $Q_0,H(z)\le2X\ll\sqrt L$.
+Primes above $Q_0$ have norm at most $Q_0^d<n^\eta$ for large $n$, so at
+larger norms the valuations of $Q_0(x-z)$ and $x-z$ agree.
+Thus at most $O(1/\eta)$ factors with multiplicity occur in the large pairs,
+and a pair with total order $j$ has $j+1\le2^j$ allocations.
+
+If two different remaining points $x,y$ have the same length and large-prime allocation,
+put $u=(y-z)/(x-z)$. By~\eqref{eq:cover-arch}, $|\sigma u|\ll1$ for all $\sigma$.
+Outside $\mathcal D$ all valuations of $u$ are zero. At each prime of $\mathcal D$
+a negative valuation of $x-z$ or $y-z$ is fixed by $z$, since $x,y$ are integral.
+Thus by failure of~\eqref{eq:cover-small} the denominator ideal of $u$ has norm
+$\le X^\kappa$. The denominator of $1-u$ is the same. Since $1-u\ne0$,
+\[
+ X^{-\kappa}\le |N_{K/\mathbb Q}(1-u)|\ll1,\qquad
+ |\sigma(1-u)^{-1}|\ll X^\kappa .
+\]
+The numerator ideal of $1-u$ has norm $a\ll X^\kappa$, so $a/(1-u)\in\mathcal O_K$.
+The identity $z=x+(y-x)/(1-u)$ gives $az\in\mathcal O_K$ and $|\sigma z|\ll BX^\kappa$.
+It follows that $Q(z)\le(f_0a)^m$ and $H(z)\ll X^{m\kappa}$, hence
+$Q(z)H(z)\ll X^{2m\kappa}=X^{1/4}$, a contradiction.
+Therefore each distance has bounded multiplicity among these survivors. By
+\eqref{eq:cover-density} we get $D(P)\gg_{\mathcal D_0} n\sqrt{\log X/L}$,
+contradicting $\mathbf H(C)$ as $X\to\infty$.
+More precisely, for $n$ sufficiently large in terms of $C$, the argument applies
+uniformly for $X$ above a threshold depending only on the core data and
+$X\le J\sqrt L$. Comparing the bounds gives $\log X\ll_{\mathcal D_0} C^2$.
+Thus for $C\ge1$ one may take $X_0(C)=\exp(A_0 C^2)$ with $A_0$ depending on
+the core data, maximized over the finite field list of Theorem~\ref{thm:A}.
+These data may themselves depend on $C$, so this gives no absolute bound
+of the form $\log X_0(C)\le \mathrm{const}\cdot C^2$.
+\end{proof}
+
+\begin{corollary}[Covering by lines]\label{cor:B-cover}
+The whole set $P$ is covered by $O_C(\sqrt n)$ lines parallel to the real axis,
+and also by $O_C(\sqrt n)$ lines parallel to $\omega$.
+\end{corollary}
+\begin{proof}
+Use the level sets of the second and first coordinates respectively.
+\end{proof}
+
+\begin{theorem}[Curves]\label{thm:B-curves}
+Every nonzero real polynomial of degree at most $k$ in the two plane coordinates
+vanishes at $O_C(k\sqrt n)$ points of $P$. In particular every line contains
+$O_C(\sqrt n)$ points.
+\end{theorem}
+\begin{proof}
+The real coordinate change $(s,t)\mapsto s+t\omega$ is invertible. In these coordinates
+at most $k$ vertical lines are components of the zero set, since each contributes a
+distinct linear factor. Each such line holds $O_C(\sqrt n)$ points by the second
+projection bound. Each of the $O_C(\sqrt n)$ remaining occupied vertical lines meets
+the zero set in at most $k$ points by univariate polynomial division.
+\end{proof}
+
+\section{All but \texorpdfstring{$\varepsilon n$}{epsilon n} points in one bounded box}\label{sec:thmC}
+
+\begin{theorem}[Almost all points]\label{thm:C}
+For every $C\ge1$ and $\varepsilon\in(0,1/2]$ there are $n_2$ and $M_\varepsilon$ such that the following holds for $n\ge n_2$. If $|P|=n$ and $D(P)\le Cn/\sqrt L$, then after a
+direct similarity at least $(1-\varepsilon)n$ points of $P$ lie in $\mathcal O_{K}$, with every conjugate of modulus at most
+$M_\varepsilon n^{1/d}$, where $K\in\mathcal K_C$ is the field of Theorem~\ref{thm:A} and $d=[K:\mathbb Q]$. In particular the field does not depend on
+$\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the whole set in a box of parameter $O(\log L)$.} Apply Theorem~\ref{thm:A} and the homothety of
+\S\ref{sub:B-coordinates}, and then Theorem~\ref{thm:B-points}: every $z\in P$ lies in $K$ and $Q(z)H(z)\le J\sqrt L$.
+Since the integer $Q(z)=|\mathcal O_F/\mathfrak d(z)|$ annihilates $\mathcal O_F/\mathfrak d(z)$, it lies in $\mathfrak d(z)$; hence
+$Q(z)\varphi(z)\in\mathcal O_F^2$ and $Q(z)z\in\mathcal O_F+\mathcal O_F\omega\subseteq\mathcal O_K$. Put
+$m_z=Q(z)\le J\sqrt L$. By~\eqref{eq:B-norms} and $h_\rho(z)\le H(z)\le J\sqrt L$, every conjugate satisfies
+$|\sigma z|\le c_KB\,J\sqrt L$ for a constant $c_K\ge1$. Take $\mathfrak a=\mathcal O_K$, all radii $R_\sigma=c_KBJ\sqrt L$, and
+\[
+  T_B=\max\bigl(\log|\operatorname{disc}K|,\ d\log(c_KJ\sqrt L)\bigr).
+\]
+Then $\prod_\sigma R_\sigma=(c_KJ\sqrt L)^d\,n\le ne^{T_B}N_K\mathfrak a$ and $m_z\le e^{T_B}$, so $P$ itself admits a box of
+parameter $T_B$ and degree $d$ in the sense of Price's Definition~1.2. Note $T_B\ll_C\log L$.
+
+\emph{Step 2: iteration.} Put $C_1=2C$ and
+\[
+  T_\varepsilon=\max\Bigl(T_{\mathrm{abs}},\ T_3(C_1),\ \exp\bigl((32C_0/(15\varepsilon))^{1/4}\bigr)\Bigr),
+\]
+with $T_{\mathrm{abs}}$, $T_3$, $C_0$ as in Proposition~\ref{prop:C}. Enlarge the parameter of the box of Step~1 to
+$T^{(0)}=\max(T_B,T_\varepsilon^2)$; enlarging preserves the box conditions. Since $T^{(0)}=O_{C,\varepsilon}(\log L+1)$, for $n$
+large we have $T^{(0)}\le(\log(2n'))^{\delta_0}$ uniformly for $n'\ge n/2$, so the scale restriction of Proposition~\ref{prop:C} holds
+for every set $P^{(i)}$ below, and $d\le(\log T^{(0)})^3$. Starting from $P^{(0)}=P$, put $T^{(i+1)}=\sqrt{T^{(i)}}$ and, while $T^{(i)}>T_\varepsilon$, apply
+Proposition~\ref{prop:C} with constant $C_1$ to $P^{(i)}$. Every $P^{(i)}$ is a subset of $P$ with $|P^{(i)}|\ge n/2$ (shown
+below), so $D(P^{(i)})\le D(P)\le Cn/\sqrt L\le C_1|P^{(i)}|/\sqrt{\log(2|P^{(i)}|)}$; that is, $\mathbf H(C_1)$ holds for $P^{(i)}$.
+The remaining hypotheses hold as in the proof of Proposition~\ref{prop:iter}. Proposition~\ref{prop:C} returns
+$P^{(i+1)}\subseteq P^{(i)}$ with $|P^{(i+1)}|\ge|P^{(i)}|(1-C_0/(\log T^{(i)})^4)$, admitting a box of parameter $T^{(i+1)}$ and
+degree at most $(\log T^{(i+1)})^3$.
+
+Stop at the first $j$ with $T^{(j)}\le T_\varepsilon$. As in Proposition~\ref{prop:iter},
+\[
+  \sum_{i<j}\frac{C_0}{(\log T^{(i)})^4}\le\frac{16\,C_0}{15\,(\log T_\varepsilon)^4}\le\frac\varepsilon2 ,
+\]
+so $|P^{(j)}|\ge(1-\varepsilon/2)n\ge n/2$, which also justifies the induction. Thus at least $(1-\varepsilon)n$ points admit a box
+of parameter at most $T_\varepsilon$ and degree at most $(\log T_\varepsilon)^3$.
+
+\emph{Step 3: normalization.} Lemma~\ref{lem:norm} applied to $P^{(j)}$ and this box gives a direct similarity $\phi(z)=\gamma z+b$,
+a field $K'$ with $[K':\mathbb Q]\le(\log T_\varepsilon)^3$ and $\log|\operatorname{disc}K'|\le T_\varepsilon$, and
+$\phi(P^{(j)})\subseteq\mathcal O_{K'}$ with all conjugates at most $M'_\varepsilon|P^{(j)}|^{1/[K':\mathbb Q]}$. By Proposition~\ref{prop:C}, the field of each improved box is a conjugation-stable subfield of the field of the box
+fed into the step, and each coordinate change is a similarity with coefficients in that field. By induction on $i$, $K'\subseteq K$.
+
+\emph{Step 4: $K'=K$.} We may assume $\varepsilon\le c_1/2$, since the statement for smaller $\varepsilon$ implies it for larger. Let
+$U$ be the core of Theorem~\ref{thm:A}, so $|U\cap P^{(j)}|\ge c_1n-\varepsilon n\ge c_1n/2$. The set $V=U\cap P^{(j)}$ lies in the
+bounded box $\{x\in\mathcal O_K:\ |\sigma x|\le MB\}$, which meets every proper affine $\mathbb Q$-subspace of $K$ in
+$O(n^{(d-1)/d})$ points: in a fixed integral basis the coordinates of these points are $O(B)$, and an affine subspace of dimension
+at most $d-1$ meets this coordinate box in $O(B^{d-1})$ lattice points. Hence for large $n$ the differences $x-y$, $x,y\in V$, span $K$
+over $\mathbb Q$. They satisfy $\gamma(x-y)=\phi(x)-\phi(y)\in K'$, so $\gamma K\subseteq K'$ and $[K':\mathbb Q]\ge d$. With
+$K'\subseteq K$ this gives $K'=K$. Then $\gamma=\gamma\cdot1\in K$, so $\phi$ is a similarity defined over $K$, and the normalization
+of Lemma~\ref{lem:norm} applied in $K$ gives the statement with $d=[K:\mathbb Q]$ and $M_\varepsilon$ depending on $C$ and
+$\varepsilon$ only.
+\end{proof}
+
+\begin{remark}[A shorter route]\label{rem:C-short}
+Theorem~\ref{thm:projections} gives Theorem~\ref{thm:C} without a second run of the box iteration. By~\eqref{eq:cover-tail}, for
+dyadic $X\ge X_0(C)$ the points $z\in P$ with $X\le Q(z)H(z)<2X$ have both coordinates in sets of at most $\sqrt n/X^2$ values, and a
+point is determined by its two coordinates, so there are at most $n/X^4$ such points. Choose a dyadic $X_\varepsilon\ge X_0(C)$ with
+$\sum_{X\ge X_\varepsilon}X^{-4}\le\varepsilon$, the sum over dyadic $X$. Every other point has $Q(z)<X_\varepsilon$ and $H(z)<X_\varepsilon$.
+With $m_\varepsilon=\operatorname{lcm}(1,\dots,\lceil X_\varepsilon\rceil)$ the integer $Q(z)$ divides $m_\varepsilon$, so
+$m_\varepsilon\varphi(z)\in\mathcal O_F^2$ and $m_\varepsilon z\in\mathcal O_K$, and $|\sigma(m_\varepsilon z)|\ll m_\varepsilon X_\varepsilon B$ for every
+embedding by~\eqref{eq:B-norms}. This is the conclusion of Theorem~\ref{thm:C}, in the coordinates of Theorem~\ref{thm:A} and in the
+same field $K$.
+\end{remark}
+
+\section{The converse: arithmetic boxes have few distances}\label{sec:converse}
+
+\begin{theorem}[Converse]\label{thm:converse}
+Let $K\subset\mathbb C$ be a nonreal conjugation-stable number field of degree $d$ and let $M\ge1$. For $N\ge2$ put
+\[
+  \mathcal B_K(N,M)=\{x\in\mathcal O_K:\ |\sigma x|\le M N^{1/d}\ \text{for every embedding }\sigma:K\to\mathbb C\}.
+\]
+Then $|\mathcal B_K(N,M)|\asymp_{K,M}N$, and every subset $S\subseteq\mathcal B_K(N,M)$ satisfies
+$D(S)\ll_{K,M}N/\sqrt{\log N}$.
+\end{theorem}
+
+Together with Theorems~\ref{thm:A} and~\ref{thm:C} this gives two implications. (i) If $D(P)\le Cn/\sqrt L$, then after a
+similarity all but $\varepsilon n$ points of $P$ lie in a box $\mathcal B_K(n,M_\varepsilon)$ with $K$ from a finite list
+(Theorem~\ref{thm:C}). (ii) Every subset of $\mathcal B_K(N,M)$ with $\gg N$ points is near-optimal. The two implications treat
+exceptional points differently. First, (i) cannot in general keep all points of $P$ in a bounded integral box:
+Example~\ref{ex:outlier} gives exceptional points that are far from the box and have large denominators. Second, (ii) does not allow
+an unrestricted extra point: a point on none of the perpendicular bisectors of pairs of $\mathcal B_K(N,M)$ sees all points of the box
+at distinct distances, so adding it gives at least $|\mathcal B_K(N,M)|\asymp N$ distances.
+
+We keep the notation of \S\ref{sub:B-coordinates}: $F=K\cap\mathbb R$, $m=[F:\mathbb Q]=d/2$, $N(v)=v\,\tau v$ the relative
+norm, and $\rho$ the embeddings of $F$ up to conjugation with weights $e_\rho\in\{1,2\}$. A prime $\mathfrak p$ of $F$ is
+\emph{inert} if $\mathfrak p\mathcal O_K$ is prime.
+
+\subsection{Squared distances are restricted norms}
+For $x\neq y$ in $\mathcal B_K(N,M)$ put $v=x-y$ and $s=N(v)\in\mathcal O_F\setminus\{0\}$. By~\eqref{eq:B-euclid},
+$|x-y|^2=\rho_1(s)$, so distinct distances give distinct $s$. If $\sigma$ extends $\rho$ then
+$\rho(s)=\sigma(v)\,\sigma(\tau v)$, hence
+\begin{equation}\label{eq:conv-size}
+  |\rho s|\le Y:=4M^2N^{2/d}\qquad\text{for every }\rho .
+\end{equation}
+If $\mathfrak p$ is inert and $\mathfrak P=\mathfrak p\mathcal O_K$, then $N_{K/F}\mathfrak P=\mathfrak p^2$, so
+$v_{\mathfrak p}(s)=2v_{\mathfrak P}(v)$ is even. Therefore $D(S)\le|\mathcal S(Y)|$, where
+\[
+  \mathcal S(Y)=\{s\in\mathcal O_F\setminus\{0\}:\ |\rho s|\le Y\ \forall\rho,\ v_{\mathfrak p}(s)\ \text{even for every inert }\mathfrak p\}.
+\]
+Note $Y^m=(4M^2)^mN$. Theorem~\ref{thm:converse} follows from Proposition~\ref{prop:conv-count} below with $Z=Y^m$, together with
+the elementary count $|\mathcal B_K(N,M)|\asymp_{K,M}N$. The upper bound is the analogue of Lemma~\ref{lem:B-count} for $K$. For
+the lower bound fix an integral basis $\omega_1,\dots,\omega_d$ of $\mathcal O_K$ and put $c=1/\max_\sigma\sum_i|\sigma\omega_i|$; every
+$\sum_ia_i\omega_i$ with $a_i\in\mathbb Z$, $|a_i|\le cN^{1/d}$ lies in $\mathcal B_K(N,M)$, and there are $\gg N$ of them.
+
+\subsection{Counting restricted ideals}
+Let $a$ be the indicator function of the integral ideals $\mathfrak s$ of $\mathcal O_F$ such that $v_{\mathfrak p}(\mathfrak s)$ is even for
+every inert $\mathfrak p$. It is multiplicative, and $a(\mathfrak p^k)\le1$.
+
+\begin{lemma}[Mertens for the allowed primes]\label{lem:conv-mertens}
+$\sum_{N\mathfrak s\le x}a(\mathfrak s)/N\mathfrak s\ll_K(\log x)^{1/2}$ for $x\ge2$.
+\end{lemma}
+\begin{proof}
+By multiplicativity the sum is at most
+$\prod_{N\mathfrak p\le x}\sum_{k\ge0}a(\mathfrak p^k)N\mathfrak p^{-k}$. Inert primes contribute
+$\prod(1-N\mathfrak p^{-2})^{-1}\ll1$, and the finitely many ramified primes contribute $O(1)$. The split primes contribute
+$\exp\bigl(\sum_{\mathfrak p\ \mathrm{split},\,N\mathfrak p\le x}N\mathfrak p^{-1}+O(1)\bigr)$. Mertens' theorem for number fields
+\cite[Theorem~1]{garcialee} (classical Mertens when the field is $\mathbb Q$) gives $\sum_{N\mathfrak P\le x}N\mathfrak P^{-1}=\log\log x+O_K(1)$ over primes $\mathfrak P$ of $K$, and the same for $F$.
+Each split $\mathfrak p$ gives two primes of $K$ of norm $N\mathfrak p$, each inert $\mathfrak p$ one prime of norm $N\mathfrak p^2$, and
+each ramified $\mathfrak p$ one prime of norm $N\mathfrak p$. Hence
+$\sum_{\mathfrak p\ \mathrm{split},\,N\mathfrak p\le x}N\mathfrak p^{-1}=\tfrac12\log\log x+O_K(1)$, and the lemma follows.
+\end{proof}
+
+\begin{lemma}[A Halberstam--Richert inequality]\label{lem:conv-HR}
+For $x\ge2$ let $A(x)=\sum_{N\mathfrak s\le x}a(\mathfrak s)$. Then
+\[
+  A(x)\ll_K\frac{x}{\sqrt{\log x}} .
+\]
+\end{lemma}
+\begin{proof}
+For a prime power put $w(\mathfrak p^k)=k\log N\mathfrak p$. Then $\log N\mathfrak s=\sum_{\mathfrak q\parallel\mathfrak s}w(\mathfrak q)$, the sum over
+the prime powers $\mathfrak q=\mathfrak p^k$ with $\mathfrak p^k\parallel\mathfrak s$ (exactly dividing). For each such $\mathfrak q$ factor $\mathfrak s=\mathfrak q\mathfrak s'$ with $\mathfrak p\nmid\mathfrak s'$. Then
+$a(\mathfrak s)=a(\mathfrak q)a(\mathfrak s')\le a(\mathfrak s')$, and
+\[
+  \sum_{N\mathfrak s\le x}a(\mathfrak s)\log N\mathfrak s\le\sum_{N\mathfrak s'\le x}a(\mathfrak s')\sum_{N\mathfrak q\le x/N\mathfrak s'}w(\mathfrak q)
+  \ll_K x\sum_{N\mathfrak s'\le x}\frac{a(\mathfrak s')}{N\mathfrak s'},
+\]
+where now $\mathfrak q$ runs over all prime powers. Here $\sum_{N\mathfrak q\le y}w(\mathfrak q)\ll_Fy$: the terms with $k=1$ are
+$\ll_Fy$ by Landau's prime ideal theorem, and those with $k\ge2$ contribute $\ll_F\sum_{2\le k\le\log_2y}k\,y^{1/k}\ll\sqrt y(\log y)^2$. Since $\log x=\log N\mathfrak s+\log(x/N\mathfrak s)$ and
+$\log(x/N\mathfrak s)\le x/N\mathfrak s$,
+\[
+  A(x)\log x\ll_K x\sum_{N\mathfrak s\le x}\frac{a(\mathfrak s)}{N\mathfrak s}\ll_K x(\log x)^{1/2}
+\]
+by Lemma~\ref{lem:conv-mertens}.
+\end{proof}
+
+\begin{proposition}\label{prop:conv-count}
+$|\mathcal S(Y)|\ll_K Z/\sqrt{\log Z}$ for $Z=Y^m\ge2$.
+\end{proposition}
+\begin{proof}
+Each $s\in\mathcal S(Y)$ generates a principal integral ideal $\mathfrak s=(s)$ with $a(\mathfrak s)=1$ and $N\mathfrak s=|N_{F/\mathbb Q}s|\le Z$.
+Fix such an ideal and one generator $s_0$. The other generators are $\eta s_0$ with $\eta$ a unit, and $|\rho(\eta s_0)|\le Y$ for all
+$\rho$ means that the logarithmic vector $(\log|\rho\eta|)_\rho$ lies in the set
+$\{x:\ x_\rho\le\log Y-\log|\rho s_0|\}$ intersected with the hyperplane $\sum e_\rho x_\rho=0$. This is a simplex of diameter
+$\ll1+\log(Z/N\mathfrak s)$, so by Dirichlet's theorem it contains $\ll_F(1+\log(Z/N\mathfrak s))^{r-1}$ unit vectors, where $r$ is
+the number of $\rho$; each vector comes from at most two units, $\pm\eta$, since $F\subset\mathbb R$. Hence
+\[
+  |\mathcal S(Y)|\ll\sum_{N\mathfrak s\le Z}a(\mathfrak s)\Bigl(1+\log\frac{Z}{N\mathfrak s}\Bigr)^{r-1}
+  =\int_{1^-}^{Z}\Bigl(1+\log\frac Zt\Bigr)^{r-1}dA(t).
+\]
+Integrating by parts, this is $A(Z)+(r-1)\int_1^Z A(t)(1+\log(Z/t))^{r-2}\,dt/t$. Split the integral at $t=\sqrt Z$. The
+part $t\le\sqrt Z$ is $\ll\sqrt Z(\log Z)^{r}$ by $A(t)\ll t$. For $t>\sqrt Z$ Lemma~\ref{lem:conv-HR} gives
+$A(t)/t\ll(\log Z)^{-1/2}$, and $\int_1^Z(1+\log(Z/t))^{r-2}dt\ll Z$. Both parts are $\ll Z/\sqrt{\log Z}$.
+\end{proof}
+
+\subsection{Examples}
+\begin{example}[A near-optimal set far from every lattice]\label{ex:zeta5}
+Let $K=\mathbb Q(\zeta_5)$, embedded with $\zeta_5=e^{2\pi i/5}$; it is conjugation-stable of degree $4$ and $F=\mathbb Q(\sqrt5)$.
+For large $N$ the set $\mathcal B=\mathcal B_K(N,1)$ has $\asymp N$ points and, by Theorem~\ref{thm:converse}, $O(N/\sqrt{\log N})$ distinct
+distances. Multiplication by $\zeta_5$ maps $\mathcal B$ to itself. In the integral basis $1,\zeta_5,\zeta_5^2,\zeta_5^3$ of $\mathcal O_K$ the
+coordinates of $x$ are fixed linear combinations of the four conjugates $\sigma x$, so for $x\in\mathcal B$ they are integers of size
+$O(N^{1/4})$. Consequently:
+\begin{enumerate}
+\item[(a)] every affine $\mathbb Q$-subspace $V\subseteq K$ of dimension $k$ meets $\mathcal B$ in $O(N^{k/4})$ points, uniformly in $V$:
+  some $k$ of the coordinates restrict to an injective map on $V$;
+\item[(b)] for every subgroup $\Gamma\subset\mathbb C$ of rank at most two (in particular every planar lattice) and every
+  $t\in\mathbb C$, $|\mathcal B\cap(t+\Gamma)|=O(\sqrt N)$. Indeed, for a fixed $x_0\in\mathcal B\cap(t+\Gamma)$ the differences
+  $x-x_0$ lie in $\Gamma\cap K$, whose $\mathbb Q$-span has dimension at most two, so (a) applies with $k=2$;
+\item[(c)] every line $\ell$ meets $\mathcal B$ in $O(\sqrt N)$ points. Indeed, if $x\neq y$ lie in $\mathcal B\cap\ell$, then every
+  $z\in\mathcal B\cap\ell$ has $(z-x)/(y-x)\in K\cap\mathbb R=F$, so $\mathcal B\cap\ell\subseteq x+F(y-x)$, and (a) applies with $k=2$.
+\end{enumerate}
+By (b), $\mathcal B$ is not a union of fewer than $c\sqrt N$ translated pieces of planar lattices. In particular, if being ``obtained from the sets $L_r$''~\cite[\S2]{sheffer} is read as allowing similarities, subsets and
+bounded unions (our reading; the survey does not specify the operations), then $\mathcal B$ is not obtained in this way.
+\end{example}
+
+\begin{remark}\label{rem:sharp-line}
+The argument of (c) applies to every box: for $x\neq y$ in $\mathcal B_K(N,M)$ the line through them meets the box inside
+$x+F(y-x)$, an affine $\mathbb Q$-subspace of dimension $d/2$ whose points have integral coordinates of size $O_{K,M}(N^{1/d})$.
+Hence every line contains $O_{K,M}(\sqrt N)$ points of $\mathcal B_K(N,M)$. So for $P=\mathcal B_K(N,M)$, or any subset of it with
+$n\gg N$ points, the bound $c\sqrt n$ of Theorem~\ref{thm:A} is sharp up to the constant.
+\end{remark}
+
+\begin{example}[Exceptional points are necessary]\label{ex:outlier}
+Fix $\alpha,\beta>0$ with $\alpha+\beta<\log 2-1/2$. There are near-optimal sets $P$ of arbitrarily large
+size $n$ with the following property. Fix $c>0$ and $M\ge1$. For all sufficiently large members of the sequence,
+if a direct similarity $\phi$ sends at least $cn$ points into $\mathcal B_K(n,M)$ for any nonreal
+conjugation-stable number field $K$, then $K=\mathbb Q(i)$ and at least
+$(1-o(1))\sqrt{\log\log n}$ points $z\in P$ satisfy both
+\[
+  |\phi(z)|\gg_{c,M}\sqrt n\,(\log n)^\alpha,\qquad
+  \min\{q\in\mathbb Z_{>0}:q\phi(z)\in\mathbb Z[i]\}\gg_{c,M}(\log n)^\beta .
+\]
+Thus even a bounded number of exceptions would not suffice in Theorem~\ref{thm:C}.
+\end{example}
+\begin{proof}
+For a large integer $N$ put $\ell=\log N$, $w=\log\ell$, $h=\lfloor\sqrt{\log\log N}\rfloor$,
+$j_0=\lceil\ell^\alpha\rceil$, and take a power of two $b\asymp\ell^\beta$.
+Start with the grid $G=\{0,\ldots,N-1\}+i\{0,\ldots,N-1\}$ and the $h$ points $z_j=jN+1/b$
+for $j_0\le j<j_0+h$. We delete $o(N^2)$ points of $G$.
+
+Choose $0<\delta<1$ with $(1-\delta)\log 2>1/2+\alpha+\beta$.
+For uniform $x\in G$ let $X_j(x)$ count the distinct primes $p\le N^{1/10}$, $p\equiv1\bmod4$,
+dividing $s_j(x)=|b(x-z_j)|^2$. Modulo such a prime the zero set is a union of two distinct
+intersecting lines, since $b$ is invertible and $-1$ is a square. Thus the probability is
+$u_p+O(1/N)$ with $u_p=(2p-1)/p^2$. For distinct $p,p'$ the joint probability is
+$u_pu_{p'}+O(1/N)$ by the Chinese remainder theorem. Indeed for modulus $a=p$ or $pp'$ there
+are $O(a)$ residue pairs to count, each contributing $(N/a)^2+O(N/a)$ grid points.
+The split-prime reciprocal sum for $\mathbb Q(i)/\mathbb Q$ gives
+$\mathbb E X_j=w+O(1)$, and summing the variances and covariances gives
+$\operatorname{Var}X_j\ll w+N^{1/5}/N$. Delete $x$ if any $X_j(x)<(1-\delta)w$.
+Chebyshev's inequality and the union bound remove $O_\delta(hN^2/w)=o(N^2)$ points.
+
+Every remaining value $s=s_j(x)$ has at least $2^{(1-\delta)w}$ representations
+$s=u^2+v^2$ in integers. Indeed, in the Gaussian factorization each split prime dividing $s$
+allows its full exponent to be placed on either prime above it in $u+iv$, independently.
+All these representations satisfy
+\[
+  \bigl|\sqrt{u^2+v^2}-bjN\bigr|\le 3bN,\qquad u^2+v^2\equiv1\pmod b .
+\]
+There are $O(b)$ residue pairs modulo $b$ satisfying the congruence. Choose the even coordinate
+first. The odd coordinate has at most four choices. Indeed, if $r,t$ are odd and
+$b\mid(r-t)(r+t)$, exactly one of $r-t,r+t$ is $2$ modulo $4$ and the other is
+divisible by $b/2$. Thus $r\equiv\pm t\bmod (b/2)$.
+In each residue class the annulus contains $O(j_0 N^2)$ points, by placing disjoint squares of
+side $b$ at them and enlarging the annulus by $2b$. Its enlarged area is $O(b^2j_0 N^2)$,
+since $h=o(j_0)$. Distinct values of $s$ have disjoint representations.
+Thus all the $z_j$ together give at most
+\[
+  O\bigl(hbj_0 N^2\,2^{-(1-\delta)w}+h^2\bigr)=o(N^2/\sqrt{\ell})
+\]
+distances involving an added point. The remaining grid distances are $O(N^2/\sqrt{\ell})$
+by Theorem~\ref{thm:converse} applied to $\mathcal B_{\mathbb Q(i)}(N^2,2)$.
+Thus $n\sim N^2$ and $P$ is near-optimal.
+
+Write $\phi(x)=a x+t$. Among the grid points sent into the box there is a row with $\gg_c N$ points
+and also a column with $\gg_c N$ points. Horizontal and vertical differences give $a,ia\in K$.
+On the row one gap $k$ satisfies $1\le k\ll_c1$, so $ka$ is a nonzero algebraic integer.
+The full span of the row is $\gg_c N$, whence $|\sigma a|\ll_{c,M} n^{1/d}/N$ for every embedding.
+Since $i\in K$, the degree $d$ is even. If $d\ge4$, every conjugate of $ka$ has modulus
+$O_{c,M}(n^{1/4}/N)=O_{c,M}(N^{-1/2})<1$ uniformly in $d$ for large $N$.
+This contradicts $|N_{K/\mathbb Q}(ka)|\ge1$. Thus $K=\mathbb Q(i)$, $|a|\asymp_{c,M}1$,
+and $t\in\mathbb Q(i)$ with $|t|\ll_{c,M}N$. Consequently $|\phi(z_j)|\gg_{c,M}j_0 N$.
+If $q\phi(z_j)\in\mathbb Z[i]$, choose a grid point $x$ sent into the box. Then
+$qka(z_j-x)\in\mathbb Z[i]$. Since $ka\in\mathbb Z[i]$ and $z_j-x-1/b\in\mathbb Z[i]$,
+we have $qka/b\in\mathbb Z[i]\setminus\{0\}$ and $q\gg_{c,M} b$.
+This holds for all $h$ added points, with $h\sim\sqrt{\log\log n}$ since $n\sim N^2$.
+\end{proof}
+
+\appendix
+\section{Uses of the distance hypothesis in Price's proof}\label{app:Dsites}
+Parts I and II rerun the argument of~\cite{price} under the fixed bound $\mathbf H(C)$ in place of $D(P)\sqrt L/n\to0$. The two
+tables below list every place where that argument uses an upper bound for $D(P)$, by section, proposition and equation number
+of~\cite{price}. Each row gives the original use, the estimate that replaces it under $\mathbf H(C)$, and the threshold on $n$, $T$ or
+$R$ that makes the replacement valid. All other inputs from~\cite{price} are used with unchanged hypotheses; they are listed after
+each table.
+
+{\small
+\providecommand{\dsr}{\raggedright\let\\\tabularnewline\hspace{0pt}}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{2.3cm}p{4.3cm}p{4.6cm}p{3.3cm}@{}}
+\caption{Uses of the distance hypothesis in \cite[\S\S1--25]{price}. Here \(\mathbf H(C)\) is
+\(D(P)\le Cn/\sqrt L\) with fixed \(C\ge1\). The thresholds supplement the
+large-\(n\) hypotheses of Part I. Here \(A\) is a sufficiently large absolute
+constant, and \(A_1,A_2\) depend on the fixed counting constants of
+Proposition~\ref{prop:fixed22}.}\label{tab:Dsites-AB}\\
+\hline
+Price location & Original use & Replacement under \(\mathbf H(C)\) & Threshold\\
+\hline
+\endfirsthead
+\hline
+Price location & Original use & Replacement under \(\mathbf H(C)\) & Threshold\\
+\hline
+\endhead
+\hline
+\endfoot
+\dsr \S1.1, \S2.2, (2.4)--(2.5) & \dsr The length count gives \(\ge M^2/D(P)\) comparisons on \(M=bn^2\) segments. The probability estimate uses \(D(P)\le n/\sqrt L\). & \dsr Count \(\ge b^2n^3\sqrt L/C\). For \(N\) comparisons the mass is \(\le2(CN/(n^3\sqrt L))^{1/2}\). Conditioning on mass \(\ge1/2\) permits \(2W\) in (2.4) (Lemma~\ref{lem:ab-comparison}). & \dsr \(16C\le L^{3/2}\)\\
+\dsr \S2.5, Lemma~2.1 and the paragraph after it & \dsr a proper affine subfield-line holds \(\le2D(P)\) points; nonreal field from \(n-1>D(P)\) & \dsr line loss \(O(n^2/J+nD(P))\); surviving comparisons \(\gg n^3\sqrt L/C\) against \(O(n^3L^{0.2})\); nonreal since \(n-1>Cn/\sqrt L\) (Lemma~\ref{lem:ab-field}) & \dsr \(L^{0.3}\ge AC\), \(n\) large\\
+\dsr \S5.3, (5.6)--(5.7) & \dsr Loss \(\ll a_0+v\) with \(v^2=(1+N/n^3)/\sqrt L\) & \dsr Loss \(\ll a_0+\sqrt C\,v\). For total excluded probability \(p\), loss \(\ll (p+\sqrt C L^{-1/4})^{1/2}\). & \dsr none\\
+\dsr \S\S6.1--6.2 & \dsr Bad segments and mass tests at a fixed level & \dsr List loss \(O(n^2\sqrt{CW}L^{-1/4})\). Ends add \(O(n^2\sqrt C L^{-0.175})\). & \dsr \(CW\le L^{0.2}\), \(C\le L^{0.05}\) suffice for loss \(O(n^2L^{-0.15})\)\\
+\dsr \S6.4 & \dsr Centre and disc tests against \(O(n^3L^{0.15})\) & \dsr Lower counts \(n^3L^{0.22}/C\) and \(\gg n^3\sqrt L/C\) (Lemma~\ref{lem:ab-affine}) & \dsr \(L^{0.07}\ge AC\)\\
+\dsr \S7, Prop.~7.1 & \dsr comparison lower bounds in the row and induction tests & \dsr lower powers \(0.44,0.38,0.38\) of \(L\), divided by \(C\), against losses of power \(\le0.16\); excluded motion probability \(O_C(L^{-0.17})\) (Lemma~\ref{lem:ab-affine}) & \dsr \(L^{0.22}\ge AC\), \(C\le L^{0.04}\) for the grid loss in \S7.1\\
+\dsr \S\S8.1, 8.4--8.5, 8.7; Assertion~A & \dsr witness masses \(L^{-0.006}\), \(L^{-0.002}\) against the losses; contraction bin; entropy parameter \(A=2W\) & \dsr first loss \(O_C(L^{-0.01})\), later \(O_C(L^{-0.0025}+L^{-1/4})\); \(\gg n^3\sqrt L/C\) comparisons before binning; parameter \(\le W/2+\log C+O(1)\le2W\); degree cap \(100W^2\) unchanged (Proposition~\ref{prop:fixedA}) & \dsr \(n\ge n_A(C)\)\\
+\dsr \S10, Prop.~10.1, Lemma~10.2 & \dsr real-line cap \(D(P)+1\); sparse-grid hypothesis on subsets; final union bound; \S10.2 initial scales; \S10.5 exclusions and median deletion; \S10.9 reference choice & \dsr cap \(1+Cn/\sqrt L\) with the reference \(n\); rich-line discard \(O(n^2L^{-0.1}+Cn^2L^{-1/2}+n)\); \(n^3\sqrt L/(CW^{20})\) against \(O(n^3L^{0.1})\) and \(O(n^3W^{200000})\); \(\gg n^3\sqrt L/C\) comparisons before angle binning (\S10.2); exclusions cost \(O(\sqrt C\,n^2L^{-0.2})\) segments and the median loss is \(O_C(nW^5L^{-0.1})\) (\S10.5); reference choice \(O_C(n^2L^{-0.2})\) (\S10.9) (Lemma~\ref{lem:ab-spread}) & \dsr \(L^{0.4}\ge ACW^{20}\), \(W^{200000}\le L^{0.1}\)\\
+\dsr \S11.1; \S\S13, 15--17 & \dsr comparison premise in the unrestricted range \(S=L\); stopping test & \dsr \(n^3L^{0.46}/C>n^3L^{0.40}\); stopping test \(n^3L^{0.42}/C\) against \(O(n^3L^{0.10})\); reference loss \(O_C(n^2L^{-0.2})\) per group (Lemma~\ref{lem:ab-residues}) & \dsr \(L^{0.06}\ge AC\)\\
+\dsr \S18, Prop.~18.1 & \dsr level-list bound in the simultaneous step & \dsr \(\rho^2\sqrt L\ll_A CW\) for the prime cutoff exponent \(A\) of \S18.1. Sum over \(D(P)\le n\) lengths in \S18.2 (Lemma~\ref{lem:ab-residues}) & \dsr \(CW=o(\sqrt L)\)\\
+\dsr Prop.~21.1, \S\S21.2--21.5 & \dsr hypothesis \(D(P)=o(n/\sqrt L)\); bad-segment bound & \dsr \((B_0/n^2)^2\ll C(1+L^{3\tau})L^{-1/2}=o(1)\); relabelled constant \(2C\) (Lemma~\ref{lem:ab-heights}) & \dsr \(C=o(L^{1/2-3\tau})\), \(3\tau<1/2\)\\
+\dsr Prop.~22.1: \S22.1 hypotheses; \S22.6 & \dsr hypothesis \(D(P)\le n/\sqrt L\); \(\le D(P)R^{0.04}\) colours; colour Cauchy--Schwarz; reuse of the saving for the loss \(O(nR^{-0.03})\) & \dsr colour count unchanged (relative to \(D(P)\)); \(M/(\omega n^2)\le\sqrt{A_2C}\,R^{-0.075}\le R^{-0.04}\), also \(\le c_{\rm ret}/2\) (Proposition~\ref{prop:fixed22}) & \dsr \(R\ge(A_1C)^{15}\)\\
+\dsr \S25 (start), \S25.3, \S\S25.5--25.6; Assertion~B & \dsr relabelled hypothesis and noncollinearity (start of \S25); large discriminant: colours are lengths (\S25.3); marking in the small-discriminant case; colour inequality & \dsr coefficient \(\le2C\) after relabelling; nonreal since \(n-1>2Cn/\sqrt L\); colours \(\le D(P)\le D(P)R^{0.04}\) with \(\omega=1\) (\S25.3); marked segments \(O(\sqrt C\,n^2L^{-0.249})\); H\"older adds a factor \(C^{O(t)}\) to the relative error for a fixed small \(t\); at least \(\omega n^2/2\) segments remain. First-range factor \(1+o(1)\) gives \(c_B=1/5\) (Proposition~\ref{prop:fixedB}) & \dsr \(0<\delta<0.01\), \(L^{\delta/100}\ge (2A_1C)^{15}\) for relabelled \(L\), and \(n\) large in \(C,\delta\)\\
+\dsr \S1.2, final contradiction & \dsr Assertion~D against \(\varepsilon\to0\) & \dsr not used: the improvement is iterated to a bounded parameter and stopped (Proposition~\ref{prop:iter}) & \dsr \(T_*(C)\) of Proposition~\ref{prop:iter} with \(C_{\rm it}=10C\)\\
+\end{longtable}
+}
+We use Propositions 3.1, 4.1, 9.2, 11.1, 12.1, 13.1 and 17.1 of
+\cite{price} with unchanged hypotheses, supplying the unrestricted comparison
+premise of \S11.1 where needed. The same applies to Lemmas 3.2, 9.1, 14.1,
+19.1, 20.1, 23.1--23.3 and 24.1.
+
+{\small
+\providecommand{\dsr}{\raggedright\let\\\tabularnewline\hspace{0pt}}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{2.3cm}p{4.3cm}p{4.6cm}p{3.3cm}@{}}
+\caption{Uses of the distance hypothesis in \cite[\S\S26--32]{price}. Here \(\mathbf H(C)\) is
+\(D(P)\le Cn/\sqrt L\) with \(C\ge1\). Constants \(A_i\) are absolute.}\label{tab:Dsites-CD}\\
+\hline
+Price location & Original use & Replacement under \(\mathbf H(C)\) & Threshold\\
+\hline
+\endfirsthead
+\hline
+Price location & Original use & Replacement under \(\mathbf H(C)\) & Threshold\\
+\hline
+\endhead
+\hline
+\endfoot
+\dsr \S26  & \dsr none & \dsr \S26 is used unchanged & \dsr none\\
+\dsr Prop.~27.1, start of proof  & \dsr reduction to \(D(P)\le n/\sqrt L\) (else the proposition is immediate) & \dsr not made: (27.1) is proved directly for every \(D(P)\) (Lemma~\ref{lem:term}) & \dsr none\\
+\dsr \S\S27.2--27.3  & \dsr colors: \(\le D(P)2^{2/\theta}\); Cauchy--Schwarz gives \(\ge c\,\omega^2n^4/D(P)\) comparisons & \dsr unchanged; both are valid for every \(D(P)\) & \dsr none\\
+\dsr end of \S27.3; (27.2)  & \dsr (27.1) \(D(P)\ge A_3^{-1}n\omega T^{-116}\) with \(D(P)\le n/\sqrt L\) gives \(\omega\le T^{170}/\sqrt L\) & \dsr \(\omega\le A_3C\,T^{116}/\sqrt L\le T^{170}/\sqrt L\); the bounds on \(\mu\) follow as before (Lemma~\ref{lem:term}) & \dsr \(T\ge T_1(C)=(A_3C)^{1/54}\)\\
+\dsr Assertion D  & \dsr \(D(P)\ge(n/\sqrt L)e^{-T^{110}}\), deduced from (27.1) & \dsr unchanged; no upper bound on \(D(P)\) is used & \dsr none\\
+\dsr Prop.~28.1, hypothesis; (28.2)  & \dsr \(D(P)\le n/\sqrt L\); \(\mu_*\ge\log L-1300\log T\) via (27.2) & \dsr \(\mathbf H(C)\); (27.2) from Lemma~\ref{lem:term}, loss \(341+900<1300\) (Lemma~\ref{lem:rect}(a)) & \dsr \(T\ge T_1(C)\)\\
+\dsr Prop.~28.1, start of proof  & \dsr a real box field gives \(n-1>n/\sqrt L\) distances & \dsr \(n-1>Cn/\sqrt L\) (Lemma~\ref{lem:rect}(a\('\))) & \dsr \(L\ge C^4\), \(n\) large\\
+\dsr \S28.1, line cutoff  & \dsr a line holds \(\le D(P)+1\le n/\sqrt L+1\) points; pairs on lines with \(>L^{0.17}\) points: \(O(n^2L^{-0.17})\) & \dsr \(\le Cn/\sqrt L+1\) points per line; \(\le2A_6n^2L^{-0.17}\) pairs (Lemma~\ref{lem:rect}(b)) & \dsr \(L^{0.33}\ge C\)\\
+\dsr \S28.7, final Cauchy--Schwarz  & \dsr over lengths, with \(D(P)\le n/\sqrt L\) & \dsr extra factor \(C\): \(\rho^2\le A_7C\sqrt L\,e^{-\mu_*/2}(\eta^{1/5}+e^{-T^3}+L^{-0.015})\) (Lemma~\ref{lem:rect}(c)) & \dsr \(T\ge(A_4C)^{1/99000}\), \(A_4\ge4A_7\)\\
+\dsr \S29.1  & \dsr whole-square comparison count from Prop.~28.1 & \dsr supplied by Lemma~\ref{lem:rect} (Lemma~\ref{lem:deg}) & \dsr \(T\ge T_2(C)\)\\
+\dsr Prop.~30.1 (proof)  & \dsr rectangle bound of \S28 & \dsr supplied by Lemma~\ref{lem:rect} (Lemma~\ref{lem:diff}) & \dsr \(T\ge T_2(C)\)\\
+\dsr \S30.3  & \dsr \(|\mathcal D|\le D(P)e^{T^{\xi/10}}\le n\omega e^{T^{\xi/10}}\), using \(\omega\gg T^{50}/\sqrt L\) from (26.6) & \dsr \(D(P)\le Cn/\sqrt L\le A_8C\,T^{-50}n\omega\le n\omega\) (Lemma~\ref{lem:diff}) & \dsr \(T^{50}\ge A_8C\)\\
+\dsr start of \S31, relabelling  & \dsr after deleting \(O(n/(\log T)^{12})\) points, \(D(P')\le n'/\sqrt{L'}\) (the slack \(1/2\) in Assertion~C) & \dsr \(n'\ge n/2\), \(L'\le L\), so \(\mathbf H(2C)\) holds for \(P'\) (Prop.~\ref{prop:C}, item 2) & \dsr none\\
+\dsr start of \S31, \S27 afresh  & \dsr Prop.~27.1 and (27.2) on \(P'\) at \(T=2T_{\rm old}\) & \dsr Lemma~\ref{lem:term} at constant \(2C\) & \dsr \(T\ge T_1(2C)\)\\
+\dsr start of \S32; \S32.4  & \dsr \(O(D(P))\), then \(\le D(P)R^{0.04}\) colors (length and large-norm allocations) & \dsr same count for \(P'\); it is relative to \(D(P')\) & \dsr none\\
+\dsr \S32.4, rotation model  & \dsr Prop.~22.1 with \(D(P)\le n/\sqrt L\) & \dsr Prop.~\ref{prop:fixed22} at constant \(2C\); the output field is a conjugation-stable subfield of \(K\) & \dsr \(R=(2T_{\rm old})^{10^{-4}}\ge(2A_1C)^{15}\)\\
+\dsr Assertion C, overall  & \dsr threshold on \(T\) absolute & \dsr all rows above hold for \(T_{\rm old}\ge T_3(C)=(A_9C)^{10^9}\) (Prop.~\ref{prop:C}) & \dsr \(T_{\rm old}\ge T_3(C)\)\\
+\end{longtable}
+}
+The following results of \cite{price} are used as black boxes with unchanged hypotheses, since they involve no
+upper bound on \(D(P)\):
+\begin{itemize}
+\item the sieve in a box, \S26, including (26.6);
+\item the upper bound \(O(\omega n^3T^{116})\) and the exclusions of \S\S27.1--27.3;
+\item \S\S28.2--28.6;
+\item the lattice and grid-entropy inputs of \S29.2;
+\item \S\S30.1--30.2;
+\item \S\S31.1--31.3;
+\item the discarding criterion and the two-sided passing estimates of \S\S32.1--32.3;
+\item the number-field estimates of \S23, including (23.1);
+\item Propositions 9.2, 15.1 and 17.1, and \S11 under the rectangle hypothesis of \S11.1, in the box range.
+\end{itemize}
+Proposition 22.1 is not used as a black box. It is replaced by Proposition~\ref{prop:fixed22}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\bibitem{erdos46} P.~Erd\H{o}s, \emph{On sets of distances of $n$ points}, Amer. Math. Monthly 53 (1946), 248--250.
+\bibitem{erdos86} P.~Erd\H{o}s, \emph{On some metric and combinatorial geometric problems}, Discrete Math. 60 (1986), 147--153.
+\bibitem{garcialee} S.~R.~Garcia and E.~S.~Lee, \emph{Unconditional explicit Mertens' theorems for number fields and Dedekind zeta residue bounds}, Ramanujan J. 57 (2022), 1169--1191; arXiv:2007.10313.
+\bibitem{gk} L.~Guth and N.~H.~Katz, \emph{On the Erd\H{o}s distinct distances problem in the plane}, Ann. of Math. 181 (2015), 155--190.
+\bibitem{price} L.~Price, \emph{A proof of the planar Erd\H{o}s distinct distances conjecture}, preprint, hexagon:2612.03581v1 (December 2026).
+\bibitem{rrs} O.~E.~Raz, O.~Roche-Newton and M.~Sharir, \emph{Sets with few distinct distances do not have heavy lines}, Discrete Math. 338 (2015), 1484--1492.
+\bibitem{sheffer} A.~Sheffer, \emph{Distinct distances: open problems and current bounds}, arXiv:1406.1949.
+\bibitem{szz} A.~Sheffer, J.~Zahl and F.~de~Zeeuw, \emph{Few distinct distances implies no heavy lines or circles}, Combinatorica 36 (2016), 349--364.
+\end{thebibliography}
+\end{document}
