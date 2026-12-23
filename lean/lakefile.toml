@@ -13,5 +13,10 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.35.0"
 
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "040e460d13a512f97280ca701265d75f71114490"
+
 [[lean_lib]]
 name = "PlanarDistinctDistances"

@@ -8,3 +8,4 @@ public import PlanarDistinctDistances.Defs.Lattice
 public import PlanarDistinctDistances.Defs.PriceBox
 public import PlanarDistinctDistances.Defs.Assertions
 public import PlanarDistinctDistances.Paper.Statements
+public import PlanarDistinctDistances.Paper.Theorem56Statements

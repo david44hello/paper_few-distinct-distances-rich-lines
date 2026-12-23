@@ -1,1 +1,22 @@
-Copyright (C) Dave Goel 2026--now.
+Third-Party Notices
+===================
+
+This Lean 4 formalization depends on the following open-source libraries,
+both licensed under the Apache License, Version 2.0:
+
+1. Mathlib4 (`leanprover-community/mathlib4`, tag `v4.35.0`)
+   https://github.com/leanprover-community/mathlib4
+   Copyright (c) Mathlib contributors.
+   Licensed under the Apache License, Version 2.0.
+
+2. Tau Ceti (`TauCetiProject/TauCeti`, commit `040e460d13a512f97280ca701265d75f71114490`)
+   https://github.com/TauCetiProject/TauCeti
+   Copyright (c) Tau Ceti contributors.
+   Licensed under the Apache License, Version 2.0.
+   Used in `PlanarDistinctDistances/Proofs/MertensNumberField.lean` (and transitively
+   in the Theorem 5.6 proofs, including `Thm56Step3Markov.lean`) for Weber/Landau
+   ideal counting (`TauCeti.isBigO_card_idealsLE_sub`, `TauCeti.idealsLE_filter_dvd`)
+   and prime-ideal norm sums (`TauCeti.primesLE`, `TauCeti.tsum_absNorm_rpow_neg_two_le`).
+
+All code in `PlanarDistinctDistances/` is original and licensed under the
+Apache License, Version 2.0 (Copyright (C) Dave Goel 2026--now).

@@ -31,14 +31,30 @@ public import PlanarDistinctDistances
 #print axioms PlanarDistinctDistances.thm_5_2_field
 #check @PlanarDistinctDistances.thm_5_2_field_of_thmA1
 #print axioms PlanarDistinctDistances.thm_5_2_field_of_thmA1
+#check @PlanarDistinctDistances.thm_5_2_height
+#print axioms PlanarDistinctDistances.thm_5_2_height
 #check @PlanarDistinctDistances.lem_5_3
 #print axioms PlanarDistinctDistances.lem_5_3
 #check @PlanarDistinctDistances.lem_5_4
 #print axioms PlanarDistinctDistances.lem_5_4
+#check @PlanarDistinctDistances.thm_5_6_tail
+#print axioms PlanarDistinctDistances.thm_5_6_tail
+#check @PlanarDistinctDistances.thm_5_6_proj
+#print axioms PlanarDistinctDistances.thm_5_6_proj
+#check @PlanarDistinctDistances.thm_5_6
+#print axioms PlanarDistinctDistances.thm_5_6
+#check @PlanarDistinctDistances.thm_5_6_nonvacuous
+#print axioms PlanarDistinctDistances.thm_5_6_nonvacuous
 #check @PlanarDistinctDistances.cor_5_7
 #print axioms PlanarDistinctDistances.cor_5_7
+#check @PlanarDistinctDistances.cor_5_7_full
+#print axioms PlanarDistinctDistances.cor_5_7_full
 #check @PlanarDistinctDistances.thm_5_8
 #print axioms PlanarDistinctDistances.thm_5_8
+#check @PlanarDistinctDistances.thm_5_8_full
+#print axioms PlanarDistinctDistances.thm_5_8_full
+#check @PlanarDistinctDistances.thm_6_1_full
+#print axioms PlanarDistinctDistances.thm_6_1_full
 #check @PlanarDistinctDistances.rem_6_2
 #print axioms PlanarDistinctDistances.rem_6_2
 #check @PlanarDistinctDistances.thm_7_1_card_upper

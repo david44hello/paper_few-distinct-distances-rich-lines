@@ -1,18 +1,24 @@
 # What to read
 
-This folder formalizes in Lean 4, with Lean's mathematical library Mathlib, selected results of the paper
+This folder formalizes in Lean 4, with Lean's mathematical library Mathlib (`v4.35.0`) and the Apache-2.0 library
+Tau Ceti (`040e460d`, see `NOTICE`), selected results of the paper
 *Planar Sets with Few Distinct Distances Have Number-Field Structure, Rich Lines and Sharp Line Covers*:
 Theorem 4.10 (Theorem A) in all three parts, deduced from Propositions 3.9 and 4.5 (the fixed-constant forms of
-Price's Assertions B and C) through Proposition 4.7 and Lemma 4.8 (2); the rich-line lemma (Lemma 4.9); the field
-containment of Theorem 5.2, deduced from Theorem 4.10 (1); Corollary 5.7, Theorem 5.8 and (by the route of
-Remark 6.2) Theorem 6.1, each deduced from the coordinate projection bounds of Theorem 5.6; the lattice lemmas 5.3 and
-5.4; the finiteness in Lemma 4.8 (1); the size of the arithmetic boxes in Theorem 7.1; parts of Example 7.5; and
-Remark 7.6. Every theorem uses only Lean's three standard axioms; there are no custom axioms. Some deductions use
-explicit hypotheses from parts of the paper outside this formalization.
+Price's Assertions B and C) through Proposition 4.7 and Lemma 4.8 (2); the rich-line lemma (Lemma 4.9); Theorem 5.2
+(both the field containment from Theorem 4.10 (1) and the denominator-height bound `Q(z) H(z) ≤ J √(log 2n)`);
+Theorem 5.6 (coordinate projection bounds and dyadic tail bound `(5.13)`, in single-field and uniform `ThmA1` forms);
+Corollary 5.7, Theorem 5.8 and (by the route of Remark 6.2) Theorem 6.1, both from the coordinate projection bounds
+and directly from Theorem 4.10 (1); the lattice lemmas 5.3 and 5.4; the finiteness in Lemma 4.8 (1); the size of the
+arithmetic boxes in Theorem 7.1; parts of Example 7.5; and Remark 7.6. Every theorem uses only Lean's three standard
+axioms; there are no custom axioms. Some deductions use explicit hypotheses from parts of the paper outside this
+formalization.
 
 ## The setting in Lean
 
-Definitions are in `PlanarDistinctDistances/Defs/`; statements in `PlanarDistinctDistances/Paper/Statements.lean`.
+Definitions are in `PlanarDistinctDistances/Defs/` (and Section 5.1 coordinate, denominator, and height definitions
+`realSubfield`, `coord₁`, `coord₂`, `phiCoords`, `HasIntCoords`, `denomIdealOf`, `denomQ`, `heightH`, `coreIntSet` in
+`PlanarDistinctDistances/Proofs/Thm52Bound.lean`); statements in `PlanarDistinctDistances/Paper/Statements.lean` and
+`PlanarDistinctDistances/Paper/Theorem56Statements.lean`.
 
 - The plane is `ℂ` and a planar set is a `Finset ℂ`. `distSet P` is the set of distances `|p − q|`, `p ≠ q`, and
   `D P` its size. `DistBound C P` is the hypothesis `D(P) ≤ C n / √(log 2n)`, `n = |P|`.
@@ -56,6 +62,11 @@ Proved with no hypothesis beyond the statement:
   is needed.
 - Proof of Theorem 5.2, Steps 1 and 2, in finite form: if `K ⊂ ℂ` is conjugation-stable and more than `2 D(P)`
   points of `P` lie in `K`, then every point of `P` lies in `K` (`thm_5_2_field`).
+- Theorem 5.2, denominator-height bound (`thm_5_2_height`): for fixed `(C, K, ω, c₁, M)`, every `z ∈ P` lies in `K`
+  and satisfies `Q(z) H(z) ≤ J √(log 2n)` once `n ≥ n₁` and at least `c₁ n` core points lie in `coreIntSet K ω M P`.
+- Theorem 5.6, single-field forms (`thm_5_6_tail`, `thm_5_6_proj`): under the same hypotheses, each coordinate takes
+  at most `√n / X²` values on `{z ∈ P : X ≤ Q(z) H(z) < 2 X}` for all `X ≥ X₀`, and at most `A₀ √n` values on `P`.
+  `thm_5_6_nonvacuous` instantiates the field and generator hypotheses concretely on `K = ℚ(i)` with `ω = i`.
 - Lemma 5.3 (Counting in a box) and Lemma 5.4 (Balancing by units), for every number field `F` (`lem_5_3`,
   `lem_5_4`).
 - Theorem 7.1, size of the box: for `M ≥ 1`, `𝓑_K(N, M)` is finite and `|𝓑_K(N, M)| ≍_{K,M} N` for `N ≥ 2`, for
@@ -78,6 +89,11 @@ Proved as implications from results of the paper that are not formalized (the hy
   (3) hold for every `P` with `D(P) ≤ C n / √(log 2n)` (`thm_4_10_parts23`).
 - Theorem 5.2, first assertion, from Theorem 4.10 (1): for `n` large there is a normalization of part (1) that puts
   every point of `P` in the field `K` (`thm_5_2_field_of_thmA1`).
+- Theorem 5.6, full uniform form from Theorem 4.10 (1) (`thm_5_6`): for a fixed choice of integral nonreal generators
+  `ω K` on the finite list `𝒦` of `ThmA1`, after a direct similarity placing `P'` in some `K ∈ 𝒦`, both the `O_C(√n)`
+  coordinate bounds and the dyadic tail bound `(5.13)` hold for all `X ≥ X₀`.
+- Corollary 5.7, Theorem 5.8, and Theorem 6.1 directly from Theorem 4.10 (1) (`cor_5_7_full`, `thm_5_8_full`,
+  `thm_6_1_full`), composing `thm_5_6` with `cor_5_7`, `thm_5_8`, and `rem_6_2`.
 - Corollary 5.7 and Theorem 5.8 from the coordinate projection bounds of Theorem 5.6: if, writing `z = s + tω`
   (`s, t` real, `ω ∉ ℝ`), each coordinate takes at most `A` values on `P`, then `P` is covered by at most `A` lines in
   each of the two directions (`cor_5_7`), and a nonzero real polynomial of degree at most `k` vanishes at most at
@@ -92,8 +108,11 @@ Proved as implications from results of the paper that are not formalized (the hy
 ## Not formalized
 
 Parts I and II (Sections 3 and 4 up to Proposition 4.5), which run Price's proof of the distinct distances bound at a
-fixed constant; in particular Propositions 3.9 and 4.5, on which Theorem 4.10 rests here. Theorem 5.2's bound `Q(z) H(z) ≤ J √L`, Theorems 5.5 and 5.6, Theorem 6.1 as printed, the distance
-bound of Theorem 7.1 with Lemmas 7.2, 7.3 and Proposition 7.4, the distance count in Example 7.5, and Example 7.7.
+fixed constant; in particular Propositions 3.9 and 4.5, on which Theorem 4.10 rests here. Theorem 5.5, Theorem 6.1's
+printed direct proof from Proposition 4.5 (its route via Theorem 5.6 and Remark 6.2 is formalized as `thm_6_1_full`),
+the distance bound of Theorem 7.1 with Lemmas 7.2, 7.3 and Proposition 7.4 (Mertens' first and second theorems for
+number fields and the split-prime asymptotic are proved in `Proofs/MertensNumberField.lean` on top of Tau Ceti), the
+distance count in Example 7.5, and Example 7.7.
 
 ## Where the Lean proofs differ from the printed ones
 
@@ -115,10 +134,13 @@ bound of Theorem 7.1 with Lemmas 7.2, 7.3 and Proposition 7.4, the distance coun
 
 `scripts/check.sh` (see [README.md](README.md)) builds every proof, checks the hashes of the frozen statement files,
 scans the sources and compares the axioms Lean reports for every theorem in `CLAIM_MAP.tsv` with [AUDIT.md](AUDIT.md).
-With Lean 4.35.0 the clean build and axiom audit passed for all 27 declarations, each using only `propext`,
-`Classical.choice` and `Quot.sound`; [PrintAxioms.lean](PrintAxioms.lean) prints the same. An independent kernel replay
-re-checked every declaration of the library.
+With Lean 4.35.0 the clean build and axiom audit passed for all 34 mapped declarations (plus `thm_5_6_nonvacuous`), each
+using only `propext`, `Classical.choice` and `Quot.sound`; [PrintAxioms.lean](PrintAxioms.lean) prints the same.
 
-Both standard and `--paranoid` runs of `lake comparator` (folder [../comparator](../comparator)) accepted all 27
-statements using NanoDa 0.4.32 as described in the comparator README. The comparison checks agreement with the Lean
+Both standard and `--paranoid` runs of `lake comparator` (folder [../comparator](../comparator)) accepted the 27
+original statements in `Paper/Statements.lean` using NanoDa 0.4.32 as described in the comparator README; all 34
+mapped declarations (including the 7 new statements in `Paper/Theorem56Statements.lean`) are verified by
+`scripts/check.sh` and standalone NanoDa 0.4.32 kernel replay. The comparison checks agreement with the Lean
 statements. The claim map explains which paper results those statements represent.
+
+The comments above the compared theorems name all hypotheses. All other comments of the library, also those at the head of a file, are short descriptions. They do not always repeat each hypothesis. What is proved is the Lean statement below the comment.
