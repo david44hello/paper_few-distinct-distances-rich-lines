@@ -82,7 +82,7 @@ lemma conjInt_invol (K : IntermediateField ℚ ℂ) (hconj : ConjStable K) (x : 
 def conjPrime (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K] (hconj : ConjStable K)
     (P : HeightOneSpectrum (𝓞 K)) : HeightOneSpectrum (𝓞 K) where
   asIdeal := P.asIdeal.comap (conjInt K hconj).toRingHom
-  isPrime := Ideal.comap_isPrime (conjInt K hconj).toRingHom P.asIdeal
+  isPrime := Ideal.comap_isPrime P.asIdeal (conjInt K hconj).toRingHom
   ne_bot := by
     intro h
     apply P.ne_bot

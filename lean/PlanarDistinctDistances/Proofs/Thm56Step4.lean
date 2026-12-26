@@ -529,7 +529,7 @@ private lemma coe_algebraMap_norm {L : Type*} [Field L] [NumberField L] (a : �
     rw [map_zsmul, ← Int.cast_smul_eq_zsmul ℚ]
     simp [bQ]
   rw [hbj, ← map_mul, hrepr, map_sum]
-  simp only [Finsupp.finset_sum_apply, map_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
+  simp only [Finsupp.finsetSum_apply, map_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
     Module.Basis.repr_self, Finsupp.single_apply, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
@@ -1265,7 +1265,7 @@ private lemma mem_primesLE_iff {L : Type*} [Field L] [NumberField L]
 private def primeBelow (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K]
     (P : HeightOneSpectrum (𝓞 K)) : HeightOneSpectrum (𝓞 (realSubfield K)) where
   asIdeal := P.asIdeal.comap (algebraMap (𝓞 (realSubfield K)) (𝓞 K))
-  isPrime := Ideal.comap_isPrime (algebraMap (𝓞 (realSubfield K)) (𝓞 K)) P.asIdeal
+  isPrime := Ideal.comap_isPrime P.asIdeal (algebraMap (𝓞 (realSubfield K)) (𝓞 K))
   ne_bot := by
     intro hbot
     have hq_ne : Ideal.absNorm P.asIdeal ≠ 0 := mt Ideal.absNorm_eq_zero_iff.mp P.ne_bot

@@ -477,7 +477,7 @@ private lemma absNorm_map_le_sq (K : IntermediateField ℚ ℂ) [FiniteDimension
           ∃ (k : ℕ) (M : Ideal (𝓞 F)), J = p.asIdeal ^ k * M ∧ ¬ (M ≤ p.asIdeal) := by
         intro N
         induction N using Nat.strong_induction_on with
-        | h N ih =>
+        | ind N ih =>
           intro J hN hJne
           by_cases hle : J ≤ p.asIdeal
           · rcases Ideal.dvd_iff_le.mpr hle with ⟨J', hJ'⟩
@@ -598,7 +598,7 @@ private lemma absNorm_map_le_sq (K : IntermediateField ℚ ℂ) [FiniteDimension
     obtain ⟨b, hbsum, i₀, hbi₀⟩ := hdep3 y
     have h0 : B.repr (∑ i : Fin 3, b i • y i) ⟨i₀.1, by omega⟩ = 0 := by
       rw [hbsum, map_zero, Finsupp.zero_apply]
-    rw [map_sum, Finsupp.finset_sum_apply] at h0
+    rw [map_sum, Finsupp.finsetSum_apply] at h0
     have hterm : ∀ i : Fin 3, B.repr (b i • y i) ⟨i₀.1, by omega⟩ =
         if i = i₀ then b i else 0 := by
       intro i
@@ -609,7 +609,7 @@ private lemma absNorm_map_le_sq (K : IntermediateField ℚ ℂ) [FiniteDimension
       · subst hi; simp
       · have hne : (⟨i.1, by omega⟩ : Fin (Module.finrank (𝓞 F ⧸ p.asIdeal) (𝓞 K ⧸ I_map))) ≠
             ⟨i₀.1, by omega⟩ := fun h => hi (Fin.ext (by simpa using congrArg Fin.val h))
-        rw [if_neg hne, if_neg hi, mul_zero]
+        rw [if_neg hne.symm, if_neg hi, mul_zero]
     rw [Finset.sum_congr rfl fun i _ => hterm i] at h0
     simp at h0
     exact hbi₀ h0
@@ -3733,13 +3733,13 @@ private lemma exists_nat_div_isIntegral (α : ℂ) (hα0 : α ≠ 0) (hα : IsIn
       Polynomial.aeval α p = 0 → ∃ f : ℕ, 1 ≤ f ∧ IsIntegral ℤ ((f : ℂ) / α) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro p hdeg hpM hpeval
       let q : Polynomial ℤ :=
         ∑ i ∈ Finset.range p.natDegree, Polynomial.monomial i (p.coeff (i + 1))
       have hqcoeff : ∀ k, q.coeff k = if k < p.natDegree then p.coeff (k + 1) else 0 := by
         intro k
-        simp [q, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
+        simp only [q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq, Finset.mem_range]
       have hXp : Polynomial.X * q + Polynomial.C (p.coeff 0) = p := by
         ext k
         cases k with

@@ -11,12 +11,12 @@ relaxedAutoImplicit = false
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.35.0"
+rev = "v4.37.1"
 
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti.git"
-rev = "040e460d13a512f97280ca701265d75f71114490"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
 
 [[lean_lib]]
 name = "PlanarDistinctDistances"

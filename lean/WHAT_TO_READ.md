@@ -1,7 +1,7 @@
 # What to read
 
-This folder formalizes in Lean 4, with Lean's mathematical library Mathlib (`v4.35.0`) and the Apache-2.0 library
-Tau Ceti (`040e460d`, see `NOTICE`), selected results of the paper
+This folder formalizes in Lean 4, with Lean's mathematical library Mathlib (`v4.37.1`) and the Apache-2.0 library
+Tau Ceti (`v4.37.0`, `8da081f3`, see `NOTICE`; Lean `4.37.1` compatibility patch contributed by Dr. Alon Amit), selected results of the paper
 *Planar Sets with Few Distinct Distances Have Number-Field Structure, Rich Lines and Sharp Line Covers*:
 Theorem 4.10 (Theorem A) in all three parts, deduced from Propositions 3.9 and 4.5 (the fixed-constant forms of
 Price's Assertions B and C) through Proposition 4.7 and Lemma 4.8 (2); the rich-line lemma (Lemma 4.9); Theorem 5.2
@@ -134,13 +134,14 @@ distance count in Example 7.5, and Example 7.7.
 
 `scripts/check.sh` (see [README.md](README.md)) builds every proof, checks the hashes of the frozen statement files,
 scans the sources and compares the axioms Lean reports for every theorem in `CLAIM_MAP.tsv` with [AUDIT.md](AUDIT.md).
-With Lean 4.35.0 the clean build and axiom audit passed for all 34 mapped declarations (plus `thm_5_6_nonvacuous`), each
-using only `propext`, `Classical.choice` and `Quot.sound`; [PrintAxioms.lean](PrintAxioms.lean) prints the same.
+With Lean 4.37.1 (updated from 4.35.0 via an 8-line proof compatibility patch contributed by Dr. Alon Amit, with zero
+changes to statements or definitions) the clean build, frozen-statement hash check, and axiom audit passed for all 34
+mapped declarations (plus `thm_5_6_nonvacuous`), each using only `propext`, `Classical.choice` and `Quot.sound`;
+[PrintAxioms.lean](PrintAxioms.lean) prints the same.
 
-Both standard and `--paranoid` runs of `lake comparator` (folder [../comparator](../comparator)) accepted the 27
-original statements in `Paper/Statements.lean` using NanoDa 0.4.32 as described in the comparator README; all 34
-mapped declarations (including the 7 new statements in `Paper/Theorem56Statements.lean`) are verified by
-`scripts/check.sh` and standalone NanoDa 0.4.32 kernel replay. The comparison checks agreement with the Lean
+All 34 mapped declarations (including the 7 statements in `Paper/Theorem56Statements.lean`) are verified at Lean 4.37.1
+by `scripts/check.sh`, native `leanchecker`, and standalone NanoDa 0.4.32 kernel replay (the earlier 27-statement `v5`
+`lake comparator` harness remains archived at tag `v5`). The comparison checks agreement with the Lean
 statements. The claim map explains which paper results those statements represent.
 
 The comments above the compared theorems name all hypotheses. All other comments of the library, also those at the head of a file, are short descriptions. They do not always repeat each hypothesis. What is proved is the Lean statement below the comment.

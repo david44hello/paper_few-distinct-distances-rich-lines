@@ -2,8 +2,9 @@
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_few-distinct-distances-rich-lines).
 
-This folder proves in Lean 4, with Lean's mathematical library Mathlib (`v4.35.0`) and the Apache-2.0 library
-[Tau Ceti](https://github.com/TauCetiProject/TauCeti) (`040e460d`, see [NOTICE](NOTICE)), selected results of the paper:
+This folder proves in Lean 4, with Lean's mathematical library Mathlib (`v4.37.1`) and the Apache-2.0 library
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti) (`v4.37.0`, `8da081f3`, see [NOTICE](NOTICE); Lean `4.37.1`
+compatibility patch contributed by Dr. Alon Amit), selected results of the paper:
 Theorem 4.10 (Theorem A) in all three parts from Propositions 3.9 and 4.5 (the fixed-constant forms of Price's Assertions
 B and C); Lemma 4.9 (the rich-line lemma); Lemmas 4.8, 5.3 and 5.4; Theorem 5.2 (both the field containment from Theorem
 4.10 (1) and the denominator-height bound `Q(z) H(z) ≤ J √(log 2n)`); Theorem 5.6 (both the `O_C(√n)` coordinate projection
